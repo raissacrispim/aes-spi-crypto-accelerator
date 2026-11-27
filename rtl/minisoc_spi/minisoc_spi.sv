@@ -106,7 +106,10 @@ module minisoc_spi #(
             shift_q     <= '0;
             frame_q     <= '0;
             frame_tgl_q <= 1'b0;
-        end else if (!spi_cs_n) begin
+        end else begin
+            // spi_cs_n e usado apenas como reset dos contadores (regra STARC
+            // 05-1.3.1.3): fora de uma transacao, rx_cnt_q fica em 0 e nenhum
+            // quadro pode ser capturado.
             shift_q <= {shift_q[37:0], spi_mosi};
             if (rx_cnt_q == FRAME_BITS[5:0] - 6'd1) begin
                 frame_q     <= {shift_q, spi_mosi};
@@ -129,8 +132,10 @@ module minisoc_spi #(
     logic [39:0] tx_frame;
     logic [31:0] rd_data_q;       // dominio clk, quase-estatico
 
+    // Com spi_cs_n = 1, tx_cnt_q fica em 0 e o MISO mostra o bit 39, que e
+    // sempre 0; assim spi_cs_n nao precisa ser usado como dado.
     assign tx_frame = {8'h00, rd_data_q};
-    assign spi_miso = spi_cs_n ? 1'b0 : tx_frame[6'd39 - tx_cnt_q];
+    assign spi_miso = tx_frame[6'd39 - tx_cnt_q];
 
     // =====================================================================
     // Travessia spi_sclk -> clk: sincronizacao por toggle (BG §5.3)

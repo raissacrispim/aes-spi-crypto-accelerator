@@ -107,6 +107,14 @@ corretamente, não muda o comportamento.
 - O valor de VERSION e a faixa do tempo de lock do PLL não são definidos;
   adotaram-se `0x00010000` e 16 a 79 ciclos [Dúvidas 15 e 18].
 
+- O lint do `minisoc_spi` apontou 1 warning, **STARC05-1.3.1.3
+  (AsyncResetOtherUse)**: `spi_cs_n` era usado como reset assíncrono dos
+  contadores de bits e também como dado (gate do MISO e condição do
+  registrador de deslocamento). Os dois usos como dado eram redundantes — com
+  `spi_cs_n = 1` os contadores ficam em 0, o MISO mostra o bit 39 da resposta
+  (sempre 0) e nenhum quadro pode ser capturado — e foram removidos. O
+  comportamento não mudou (mesmos testes passando).
+
 ## 5. Próximos passos (Semana 6)
 
 - `minisoc_memory` (1024 × 32, single-port, ownership por MEM_SEL_AES).
