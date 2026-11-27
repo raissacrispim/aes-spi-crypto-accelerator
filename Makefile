@@ -62,7 +62,7 @@ lint: $(LINT_TARGETS)
 $(LINT_TARGETS): lint-%: check-env
 	@echo "=== SpyGlass Lint: $* ==="
 	@mkdir -p $(BUILD)/lint $(LOG_DIR)
-	@printf 'read_file -type sourcelist $(RTL_F)\nset_option enableSV yes\nset_option top $*\n' > $(BUILD)/lint/$*.prj
+	@printf 'read_file -type sourcelist $(RTL_F)\nset_option enableSV yes\nset_option top $*\nset_option mthresh 65536\n' > $(BUILD)/lint/$*.prj
 	$(SPYGLASS) -batch -project $(BUILD)/lint/$*.prj -goals "lint/lint_rtl" | tee $(LOG_DIR)/lint_$*.log
 
 sim: $(SIM_TARGETS)

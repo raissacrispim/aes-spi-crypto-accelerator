@@ -88,15 +88,12 @@ module minisoc_aes_top (
 
     logic         ke_start;
     logic         ke_done;
-    logic         ke_busy;
-    logic         ke_ready;
     logic [3:0]   rk_idx;
     logic [127:0] rk;
 
     logic         dp_start;
     logic         dp_decrypt;
     logic [127:0] dp_in;
-    logic         dp_busy;
     logic         dp_done;
     logic [127:0] dp_out;
 
@@ -105,8 +102,8 @@ module minisoc_aes_top (
         .rst_n    (rst_n),
         .i_start  (ke_start),
         .i_key    (key_q),
-        .o_busy   (ke_busy),
-        .o_ready  (ke_ready),
+        .o_busy   (),             // nao usado: a FSM aguarda o_done
+        .o_ready  (),
         .o_done   (ke_done),
         .i_rk_idx (rk_idx),
         .o_rk     (rk)
@@ -118,7 +115,7 @@ module minisoc_aes_top (
         .i_start   (dp_start),
         .i_decrypt (dp_decrypt),
         .i_block   (dp_in),
-        .o_busy    (dp_busy),
+        .o_busy    (),            // nao usado: a FSM aguarda o_done
         .o_done    (dp_done),
         .o_block   (dp_out),
         .o_rk_idx  (rk_idx),

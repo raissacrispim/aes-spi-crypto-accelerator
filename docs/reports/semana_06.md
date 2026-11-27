@@ -136,6 +136,17 @@ Logs completos em `docs/reports/logs/`.
   adotou-se que sim, para o software que espera por DONE não ficar preso
   [Dúvida 11].
 
+- O primeiro lint do `minisoc_memory` apontou 2 errors: **SYNTH_5273** — o
+  array `mem_q` tem 32 768 bits, acima do limite padrão do SpyGlass para
+  sintetizar memórias (`mthresh` = 4 096) — e, em consequência,
+  **ErrorAnalyzeBBox** (módulo tratado como caixa-preta). O RTL está correto;
+  o limite foi elevado com `set_option mthresh 65536` no projeto de lint
+  (Makefile). Na síntese física, a memória será uma macro de SRAM.
+- O lint do `minisoc_aes_top` apontou 3 warnings **W528** (sinal atribuído e
+  não lido): `o_busy`/`o_ready` do key_exp e `o_busy` do datapath, que a FSM
+  não usa (ela aguarda os pulsos `o_done`). As portas ficaram desconectadas;
+  o comportamento não mudou (mesmos testes passando).
+
 ## 5. Próximos passos (Semana 7)
 
 - `minisoc_top`: integração do SPI, PLL mock, AES engine e memória.
