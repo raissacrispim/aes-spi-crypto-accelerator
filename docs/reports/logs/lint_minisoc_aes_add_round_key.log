@@ -36,6 +36,8 @@ read_file -type hdl rtl/minisoc_aes/minisoc_aes_key_exp.sv
 read_file -type hdl rtl/minisoc_aes/minisoc_aes_dp.sv
 read_file -type hdl rtl/minisoc_spi/minisoc_spi.sv
 read_file -type hdl rtl/minisoc_pll/minisoc_pll_mock.sv
+read_file -type hdl rtl/minisoc_mem/minisoc_memory.sv
+read_file -type hdl rtl/minisoc_aes/minisoc_aes_top.sv
 current_methodology: info: methodology is now `/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff'
 current_goal: info: removed current goals (sg_shell is now back to methodology scope)
                     (selected methodology is `/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff')
@@ -71,7 +73,7 @@ INFO [6]    Work Directory 'build/lint/minisoc_aes_add_round_key/minisoc_aes_add
 
 INFO [75]    Creating the Work Directory 'build/lint/minisoc_aes_add_round_key/minisoc_aes_add_round_key/WORK/64' for 64bit  precompiled dump.
 Checking Rule SGDC_power_est29 (Rule 1 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.02s, Memory = 0.0K)
+Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
 Checking Rule PECHECK18 (Rule 3 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PEMVDD01 (Rule 4 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PrecompileLibCheck01 (Rule 5 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -119,11 +121,11 @@ Checking Rule SGDC_power_data01 (Rule 46 of total 292) .... done (Time = 0.00s, 
 Checking Rule SGDC_ungroup01 (Rule 47 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port06 (Rule 48 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port14 (Rule 49 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule SGDC_abstract_port15 (Rule 50 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+Checking Rule SGDC_abstract_port15 (Rule 50 of total 292) .... done (Time = 0.00s, Memory = 128.0K)
 Checking Rule SGDC_abstract_port18 (Rule 51 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule sdc_init_rule (Rule 52 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule CMD_ignorelibs01 (Rule 53 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule ReportRuleNotRun (Rule 54 of total 292) .... done (Time = 0.03s, Memory = 0.0K)
+Checking Rule ReportRuleNotRun (Rule 54 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
 Checking Rule STARC05-2.3.1.2c (Rule 55 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W442a (Rule 56 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W442b (Rule 57 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -152,6 +154,8 @@ Checking Rule ReportIgnoreSummary (Rule 69 of total 292) .... done (Time = 0.00s
  Analyzing source file "rtl/minisoc_aes/minisoc_aes_dp.sv" ....
  Analyzing source file "rtl/minisoc_spi/minisoc_spi.sv" ....
  Analyzing source file "rtl/minisoc_pll/minisoc_pll_mock.sv" ....
+ Analyzing source file "rtl/minisoc_mem/minisoc_memory.sv" ....
+ Analyzing source file "rtl/minisoc_aes/minisoc_aes_top.sv" ....
  Elaborating Top Verilog Design Unit 'minisoc_aes_add_round_key' ..... done
 Checking Rule ElabSummary (Rule 70 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ViolationLimitReached (Rule 71 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -204,15 +208,15 @@ Checking Rule W421 (Rule 110 of total 292) .... done (Time = 0.00s, Memory = 0.0
 Checking Rule W424 (Rule 111 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W467 (Rule 112 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Prereqs_RegInputOutputs (Rule 113 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule PragmaComments-ML (Rule 114 of total 292) .... done (Time = 0.00s, Memory = 64.0K)
-Checking Rule PragmaComments-ML (Rule 115 of total 292) .... done (Time = 0.00s, Memory = 64.0K)
+Checking Rule PragmaComments-ML (Rule 114 of total 292) .... done (Time = 0.00s, Memory = 200.0K)
+Checking Rule PragmaComments-ML (Rule 115 of total 292) .... done (Time = 0.00s, Memory = -72.0K)
 Checking Rule CheckDelayTimescale-ML (Rule 116 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Prereqs_CheckTimeUnitandPrecision-ML (Rule 117 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking ELABDU Rules for designUnit minisoc_aes_add_round_key
     Checking Rule Ac_classify_param01 (Rule 118 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule AcOvlRtl (Rule 119 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule AcOvlRtl (Rule 120 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule GenTopLevelBlocksForAutoSoc (Rule 121 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
+    Checking Rule GenTopLevelBlocksForAutoSoc (Rule 121 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule Prereqs_InferLatch (Rule 122 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule STARC05-2.1.4.5 (Rule 123 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule STARC05-2.1.5.3 (Rule 124 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -254,7 +258,7 @@ Checking ELABDU Rules for designUnit minisoc_aes_add_round_key
     Checking Rule W123 (Rule 160 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W156 (Rule 161 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W71 (Rule 162 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W240 (Rule 163 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule W240 (Rule 163 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
     Checking Rule W240 (Rule 164 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W287a (Rule 165 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W287b (Rule 166 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -265,10 +269,10 @@ Checking ELABDU Rules for designUnit minisoc_aes_add_round_key
     Checking Rule W505 (Rule 171 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W505 (Rule 172 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W528 (Rule 173 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W528 (Rule 174 of total 292) .... done (Time = 0.00s, Memory = 640.0K)
+    Checking Rule W528 (Rule 174 of total 292) .... done (Time = 0.00s, Memory = 512.0K)
     Checking Rule Prereqs_Usage (Rule 175 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule Prereqs_ConstantInput-ML (Rule 176 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule ReportPortInfo-ML (Rule 177 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule ReportPortInfo-ML (Rule 177 of total 292) .... done (Time = 0.00s, Memory = 128.0K)
     Checking Rule Prereqs_ReportPortInfo-ML (Rule 178 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule Prereqs_ReportPortInfo-ML (Rule 179 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule Prereqs_Elab_Hier_Dialog (Rule 180 of total 292) .... done (Time = 0.00s, Memory = 0.0K)

@@ -36,6 +36,8 @@ read_file -type hdl rtl/minisoc_aes/minisoc_aes_key_exp.sv
 read_file -type hdl rtl/minisoc_aes/minisoc_aes_dp.sv
 read_file -type hdl rtl/minisoc_spi/minisoc_spi.sv
 read_file -type hdl rtl/minisoc_pll/minisoc_pll_mock.sv
+read_file -type hdl rtl/minisoc_mem/minisoc_memory.sv
+read_file -type hdl rtl/minisoc_aes/minisoc_aes_top.sv
 current_methodology: info: methodology is now `/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff'
 current_goal: info: removed current goals (sg_shell is now back to methodology scope)
                     (selected methodology is `/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff')
@@ -71,7 +73,7 @@ INFO [6]    Work Directory 'build/lint/minisoc_pll_mock/minisoc_pll_mock/WORK' d
 
 INFO [75]    Creating the Work Directory 'build/lint/minisoc_pll_mock/minisoc_pll_mock/WORK/64' for 64bit  precompiled dump.
 Checking Rule SGDC_power_est29 (Rule 1 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.02s, Memory = 0.0K)
+Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
 Checking Rule PECHECK18 (Rule 3 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PEMVDD01 (Rule 4 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PrecompileLibCheck01 (Rule 5 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -123,7 +125,7 @@ Checking Rule SGDC_abstract_port15 (Rule 50 of total 292) .... done (Time = 0.00
 Checking Rule SGDC_abstract_port18 (Rule 51 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule sdc_init_rule (Rule 52 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule CMD_ignorelibs01 (Rule 53 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule ReportRuleNotRun (Rule 54 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
+Checking Rule ReportRuleNotRun (Rule 54 of total 292) .... done (Time = 0.03s, Memory = 0.0K)
 Checking Rule STARC05-2.3.1.2c (Rule 55 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W442a (Rule 56 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W442b (Rule 57 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -152,6 +154,8 @@ Checking Rule ReportIgnoreSummary (Rule 69 of total 292) .... done (Time = 0.00s
  Analyzing source file "rtl/minisoc_aes/minisoc_aes_dp.sv" ....
  Analyzing source file "rtl/minisoc_spi/minisoc_spi.sv" ....
  Analyzing source file "rtl/minisoc_pll/minisoc_pll_mock.sv" ....
+ Analyzing source file "rtl/minisoc_mem/minisoc_memory.sv" ....
+ Analyzing source file "rtl/minisoc_aes/minisoc_aes_top.sv" ....
  Elaborating Top Verilog Design Unit 'minisoc_pll_mock' ..... done
 Checking Rule ElabSummary (Rule 70 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ViolationLimitReached (Rule 71 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -185,7 +189,7 @@ Checking Rule SGDC_waive26 (Rule 91 of total 292) .... done (Time = 0.00s, Memor
 Checking Rule SGDC_waive27 (Rule 92 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive29 (Rule 93 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.3.1.5b (Rule 94 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule STARC05-2.3.3.1 (Rule 95 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+Checking Rule STARC05-2.3.3.1 (Rule 95 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
 Checking Rule STARC05-2.3.3.1 (Rule 96 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.11.3.1 (Rule 97 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Prereqs_STARC05-1.6.2.1 (Rule 98 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -227,7 +231,7 @@ Checking ELABDU Rules for designUnit minisoc_pll_mock
     Checking Rule sim_race02 (Rule 133 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W339a (Rule 134 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W110 (Rule 135 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W122 (Rule 136 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
+    Checking Rule W122 (Rule 136 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W496a (Rule 137 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W496b (Rule 138 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W19 (Rule 139 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -235,7 +239,7 @@ Checking ELABDU Rules for designUnit minisoc_pll_mock
     Checking Rule W116 (Rule 141 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W123 (Rule 142 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W156 (Rule 143 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W215 (Rule 144 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule W215 (Rule 144 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
     Checking Rule W216 (Rule 145 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W218 (Rule 146 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W224 (Rule 147 of total 292) .... done (Time = 0.00s, Memory = 0.0K)

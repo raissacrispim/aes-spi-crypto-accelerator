@@ -1,6 +1,6 @@
 Chronologic VCS simulator copyright 1991-2025
 Contains Synopsys proprietary information.
-Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Nov 27 14:39 2026
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Nov 27 15:26 2026
 === minisoc_aes_sbox_tb ===
 PASS: S-box e S-box inversa nas 256 entradas (514 verificacoes)
 $finish called from file "tb/minisoc_aes_sbox_tb.sv", line 79.
@@ -8,4 +8,4 @@ $finish at simulation time               258000
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 258000 ps
 CPU Time:      0.350 seconds;       Data structure size:   0.0Mb
-Fri Nov 27 14:39:37 2026
+Fri Nov 27 15:26:58 2026

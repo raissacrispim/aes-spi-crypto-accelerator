@@ -36,6 +36,8 @@ read_file -type hdl rtl/minisoc_aes/minisoc_aes_key_exp.sv
 read_file -type hdl rtl/minisoc_aes/minisoc_aes_dp.sv
 read_file -type hdl rtl/minisoc_spi/minisoc_spi.sv
 read_file -type hdl rtl/minisoc_pll/minisoc_pll_mock.sv
+read_file -type hdl rtl/minisoc_mem/minisoc_memory.sv
+read_file -type hdl rtl/minisoc_aes/minisoc_aes_top.sv
 current_methodology: info: methodology is now `/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff'
 current_goal: info: removed current goals (sg_shell is now back to methodology scope)
                     (selected methodology is `/Tools/synopsys/spyglass/X-2025.06-SP2/SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff')
@@ -152,6 +154,8 @@ Checking Rule ReportIgnoreSummary (Rule 69 of total 292) .... done (Time = 0.00s
  Analyzing source file "rtl/minisoc_aes/minisoc_aes_dp.sv" ....
  Analyzing source file "rtl/minisoc_spi/minisoc_spi.sv" ....
  Analyzing source file "rtl/minisoc_pll/minisoc_pll_mock.sv" ....
+ Analyzing source file "rtl/minisoc_mem/minisoc_memory.sv" ....
+ Analyzing source file "rtl/minisoc_aes/minisoc_aes_top.sv" ....
  Elaborating Top Verilog Design Unit 'minisoc_aes_shift_rows' ..... done
 Checking Rule ElabSummary (Rule 70 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ViolationLimitReached (Rule 71 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -185,7 +189,7 @@ Checking Rule SGDC_waive26 (Rule 91 of total 292) .... done (Time = 0.00s, Memor
 Checking Rule SGDC_waive27 (Rule 92 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive29 (Rule 93 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.3.1.5b (Rule 94 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule STARC05-2.3.3.1 (Rule 95 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+Checking Rule STARC05-2.3.3.1 (Rule 95 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
 Checking Rule STARC05-2.3.3.1 (Rule 96 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.11.3.1 (Rule 97 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Prereqs_STARC05-1.6.2.1 (Rule 98 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -204,8 +208,8 @@ Checking Rule W421 (Rule 110 of total 292) .... done (Time = 0.00s, Memory = 0.0
 Checking Rule W424 (Rule 111 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W467 (Rule 112 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Prereqs_RegInputOutputs (Rule 113 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule PragmaComments-ML (Rule 114 of total 292) .... done (Time = 0.00s, Memory = 64.0K)
-Checking Rule PragmaComments-ML (Rule 115 of total 292) .... done (Time = 0.01s, Memory = 64.0K)
+Checking Rule PragmaComments-ML (Rule 114 of total 292) .... done (Time = 0.00s, Memory = 200.0K)
+Checking Rule PragmaComments-ML (Rule 115 of total 292) .... done (Time = 0.00s, Memory = -72.0K)
 Checking Rule CheckDelayTimescale-ML (Rule 116 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Prereqs_CheckTimeUnitandPrecision-ML (Rule 117 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking ELABDU Rules for designUnit minisoc_aes_shift_rows
@@ -248,7 +252,7 @@ Checking ELABDU Rules for designUnit minisoc_aes_shift_rows
     Checking Rule W415a (Rule 154 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W486 (Rule 155 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W499 (Rule 156 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W502 (Rule 157 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
+    Checking Rule W502 (Rule 157 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W116 (Rule 158 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W122 (Rule 159 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W123 (Rule 160 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -266,7 +270,7 @@ Checking ELABDU Rules for designUnit minisoc_aes_shift_rows
     Checking Rule W505 (Rule 172 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W528 (Rule 173 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W528 (Rule 174 of total 292) .... done (Time = 0.00s, Memory = 640.0K)
-    Checking Rule Prereqs_Usage (Rule 175 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule Prereqs_Usage (Rule 175 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
     Checking Rule Prereqs_ConstantInput-ML (Rule 176 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule ReportPortInfo-ML (Rule 177 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule Prereqs_ReportPortInfo-ML (Rule 178 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -340,7 +344,7 @@ Checking Rule CombLoop (Rule 234 of total 292) .... done (Time = 0.00s, Memory =
 Checking Rule STARC05-2.5.1.2 (Rule 235 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-1.3.1.3 (Rule 236 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-1.4.3.4 (Rule 237 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule FlopClockConstant (Rule 238 of total 292) .... done (Time = 0.00s, Memory = 128.0K)
+Checking Rule FlopClockConstant (Rule 238 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule FlopSRConst (Rule 239 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule FlopEConst (Rule 240 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule checkPinConnectedToSupply (Rule 241 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
