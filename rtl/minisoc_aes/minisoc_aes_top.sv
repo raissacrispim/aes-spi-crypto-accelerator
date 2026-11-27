@@ -88,12 +88,15 @@ module minisoc_aes_top (
 
     logic         ke_start;
     logic         ke_done;
+    logic         ke_busy;
+    logic         ke_ready;
     logic [3:0]   rk_idx;
     logic [127:0] rk;
 
     logic         dp_start;
     logic         dp_decrypt;
     logic [127:0] dp_in;
+    logic         dp_busy;
     logic         dp_done;
     logic [127:0] dp_out;
 
@@ -102,8 +105,8 @@ module minisoc_aes_top (
         .rst_n    (rst_n),
         .i_start  (ke_start),
         .i_key    (key_q),
-        .o_busy   (),             // nao usado: a FSM aguarda o_done
-        .o_ready  (),
+        .o_busy   (ke_busy),
+        .o_ready  (ke_ready),
         .o_done   (ke_done),
         .i_rk_idx (rk_idx),
         .o_rk     (rk)
@@ -115,7 +118,7 @@ module minisoc_aes_top (
         .i_start   (dp_start),
         .i_decrypt (dp_decrypt),
         .i_block   (dp_in),
-        .o_busy    (),            // nao usado: a FSM aguarda o_done
+        .o_busy    (dp_busy),
         .o_done    (dp_done),
         .o_block   (dp_out),
         .o_rk_idx  (rk_idx),
@@ -232,12 +235,13 @@ module minisoc_aes_top (
             end
 
             S_CHECK: begin
-                if (cfg_ok_q) begin
-                    ke_start = 1'b1;
-                    state_d  = S_KEY_EXP;
-                end else begin
+                if (!cfg_ok_q) begin
                     error_d = 1'b1;
                     state_d = S_FINISH;
+                end else if (!ke_busy) begin
+                    // Dispara a expansao de chave (com o key_exp livre)
+                    ke_start = 1'b1;
+                    state_d  = S_KEY_EXP;
                 end
             end
 
@@ -267,8 +271,11 @@ module minisoc_aes_top (
             end
 
             S_RUN_START: begin
-                dp_start = 1'b1;
-                state_d  = S_RUN_WAIT;
+                // Dispara o datapath com as round keys prontas e o datapath livre
+                if (ke_ready && !dp_busy) begin
+                    dp_start = 1'b1;
+                    state_d  = S_RUN_WAIT;
+                end
             end
 
             S_RUN_WAIT: begin

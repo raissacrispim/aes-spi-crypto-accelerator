@@ -119,13 +119,15 @@ START com BUSY passou a usar um caso CBC para que o IV importe.
 
 | Etapa | Resultado |
 |-------|-----------|
-| `minisoc_aes_top_tb` | **PASS** — 6 445 verificações |
-| Testbenches anteriores (5) | **PASS** |
-| Lint `minisoc_memory` | _preencher após `make test` no servidor_ |
-| Lint `minisoc_aes_top` | _preencher após `make test` no servidor_ |
-| Fluxo completo (`make test`) | _preencher após `make test` no servidor_ |
+| `minisoc_aes_top_tb` | **PASS** — 6 445 verificações; 256 blocos em 5 646 ciclos de `sys_clk` |
+| Testbenches anteriores (5) | **PASS** — 514 + 20 + 21 + 84 + 159 verificações |
+| Lint `minisoc_memory` | 0 fatal, 0 error, 0 warning, 2 infos (após a correção da seção 4) |
+| Lint `minisoc_aes_top` | 0 fatal, 0 error, 0 warning, 2 infos (após a correção da seção 4) |
+| Lint dos demais módulos (11) | 0 fatal, 0 error, 0 warning, 2 infos em cada |
+| Fluxo completo (`make test`) | `=== Fluxo concluido com sucesso ===` |
 
-Logs completos em `docs/reports/logs/`.
+Ferramentas: SpyGlass X-2025.06-SP2 e VCS X-2025.06-SP2, em 27/11/2026. Logs
+completos em `docs/reports/logs/`.
 
 ## 4. Problemas encontrados
 
@@ -144,8 +146,13 @@ Logs completos em `docs/reports/logs/`.
   (Makefile). Na síntese física, a memória será uma macro de SRAM.
 - O lint do `minisoc_aes_top` apontou 3 warnings **W528** (sinal atribuído e
   não lido): `o_busy`/`o_ready` do key_exp e `o_busy` do datapath, que a FSM
-  não usa (ela aguarda os pulsos `o_done`). As portas ficaram desconectadas;
-  o comportamento não mudou (mesmos testes passando).
+  não usava (ela aguarda os pulsos `o_done`). Desconectar as portas trocou o
+  aviso por **W287b** (porta de saída não conectada). A solução adotada foi
+  usar os sinais como condições de segurança: em `CHECK` a expansão só é
+  disparada com o key_exp livre (`!o_busy`) e em `RUN_START` o datapath só é
+  disparado com as round keys prontas e o datapath livre
+  (`o_ready && !o_busy`). Na operação normal as condições já são verdadeiras,
+  então a latência não muda (mesmos testes passando, mesmos ciclos).
 
 ## 5. Próximos passos (Semana 7)
 
