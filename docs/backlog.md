@@ -46,11 +46,13 @@ Cada entrega é identificada por *tag* e acompanhada de
 
 ## Semana 5 — SPI front-end e PLL mock (20/11)
 
-- [ ] `minisoc_spi` (§5): Mode 0, MSB-first, quadro de 40 bits, leitura em duas transações (NOP 0x3F).
-- [ ] Recepção em `spi_sclk`, banco no domínio `clk`, evento de quadro por toggle.
-- [ ] Banco de registradores (§6).
-- [ ] `minisoc_pll_mock` (§4.1): 2 GHz, enable, PLL_DIV_SEL, lock pseudoaleatório.
-- [ ] Testbench: leitura/escrita de todos os registradores; PLL até PLL_LOCKED (passos 8 e 9 da §9).
+- [x] `minisoc_spi` (§5): Mode 0, MSB-first, quadro de 40 bits, leitura em duas transações (NOP 0x3F).
+- [x] Recepção em `spi_sclk`, banco no domínio `clk`, evento de quadro por toggle.
+- [x] Banco de registradores (§6).
+- [x] `minisoc_pll_mock` (§4.1): 2 GHz, enable, PLL_DIV_SEL, lock pseudoaleatório.
+- [x] Testbench: leitura/escrita de todos os registradores; PLL até PLL_LOCKED (passos 8 e 9 da §9).
+
+- [ ] Execução com VCS/SpyGlass, logs e relatório `semana_05.md` completos.
 
 **Aceite:** registradores R/W escritos e lidos; R não alterados; PLL trava nos quatro divisores; lint sem erros e avisos justificados.
 

@@ -9,3 +9,5 @@ rtl/minisoc_aes/minisoc_aes_inv_mix_columns.sv
 rtl/minisoc_aes/minisoc_aes_add_round_key.sv
 rtl/minisoc_aes/minisoc_aes_key_exp.sv
 rtl/minisoc_aes/minisoc_aes_dp.sv
+rtl/minisoc_spi/minisoc_spi.sv
+rtl/minisoc_pll/minisoc_pll_mock.sv

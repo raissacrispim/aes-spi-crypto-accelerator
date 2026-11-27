@@ -24,7 +24,8 @@ LOG_DIR  = docs/reports/logs
 TESTS = minisoc_aes_sbox_tb \
         minisoc_aes_sub_shift_tb \
         minisoc_aes_round_tb \
-        minisoc_aes_dp_tb
+        minisoc_aes_dp_tb \
+        minisoc_spi_tb
 
 # Modulos analisados pelo lint (cada um como topo)
 LINT_TOPS = minisoc_aes_sub_bytes \
@@ -35,7 +36,9 @@ LINT_TOPS = minisoc_aes_sub_bytes \
             minisoc_aes_inv_mix_columns \
             minisoc_aes_add_round_key \
             minisoc_aes_key_exp \
-            minisoc_aes_dp
+            minisoc_aes_dp \
+            minisoc_spi \
+            minisoc_pll_mock
 
 LINT_TARGETS = $(addprefix lint-,$(LINT_TOPS))
 SIM_TARGETS  = $(addprefix sim-,$(TESTS))

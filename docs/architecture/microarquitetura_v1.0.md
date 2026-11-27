@@ -256,8 +256,11 @@ stateDiagram-v2
   preparado pelo domínio `clk`; o bit 39 é colocado no MISO assim que
   `spi_cs_n` desce, para estar válido na primeira borda de subida. O valor
   lido sai em `DATA[31:0]` da segunda transação [Dúvida 16].
-- **Reset do domínio:** `spi_cs_n = 1` zera o contador de bits (cada quadro
-  começa do zero), além de `rst_n`.
+- **Reset do domínio:** `spi_cs_n = 1` zera os contadores de bits de recepção
+  e de transmissão (cada quadro começa do zero); os registradores de
+  deslocamento e de captura usam `rst_n`.
+- O MISO é `{8'h00, rd_data_q}[39 − tx_cnt]`, com `tx_cnt` avançando na borda
+  de descida; com `spi_cs_n = 1`, o MISO fica em 0.
 
 ### 4.2 Domínio `clk` (always-on)
 
@@ -271,6 +274,10 @@ stateDiagram-v2
   endereço NOP `0x3F`, BG §5.1).
 - **START** (`AES_CONTROL[0]`) é *write-one-pulse*: gera um pulso de um ciclo
   de `clk`, não fica armazenado e é lido como 0.
+- **Bits reservados** de AES_CONTROL e SYSTEM_CONTROL são lidos como 0.
+  NUM_BLOCKS armazena os 32 bits escritos; a faixa 1..256 é validada pelo
+  AES engine.
+- **VERSION** = `32'h0001_0000` (v1.0.0) [Dúvida 18].
 
 ## 5. Domínios de clock e CDC
 
@@ -309,10 +316,14 @@ travessias acima são reconhecidas como sincronizadas ou justificadas.
 
 - **Divisor:** contador em `clk` gera `clk`/1, /2, /4 ou /8 conforme
   `PLL_DIV_SEL`.
-- **Lock:** com `PLL_ENABLE = 1`, um LFSR define um número pseudoaleatório de
-  ciclos de `clk` até `o_locked = 1` [Dúvida 15]. Com `PLL_ENABLE = 0`,
-  `o_locked = 0`.
-- **Liberação do clock:** `sys_clk` só oscila com `o_locked = 1`. É um modelo de
+- **Lock:** com `PLL_ENABLE = 1`, um LFSR de 8 bits livre desde o reset define
+  um número pseudoaleatório de ciclos de `clk` (16 a 79) até `o_locked = 1`
+  [Dúvida 15]. Com `PLL_ENABLE = 0`, `o_locked = 0`.
+- **PLL_DIV_SEL** é capturado enquanto o PLL está desabilitado; para mudar o
+  divisor, desabilita-se e habilita-se de novo.
+- **Liberação do clock:** `sys_clk` só oscila com `o_locked = 1`. O enable da
+  saída muda na borda de descida de `clk` e apenas com o clock dividido em 0,
+  de modo que a liberação e o bloqueio não geram pulsos parciais (glitch). É um modelo de
   integração (LIM-PLL-01), não uma macro física; na síntese é tratado como
   caixa-preta (Semana 8).
 
@@ -376,3 +387,4 @@ Semana 2 e serão confirmadas com o instrutor. Acrescenta-se:
 |--------|------|-----------|
 | 1.0 | 06/11/2026 | Primeira versão: datapath iterativo, expansão pré-computada, FSM, CDC e reset |
 | 1.1 | 13/11/2026 | Interfaces do `minisoc_aes_dp` e do `minisoc_aes_key_exp` conforme a implementação; latência da expansão corrigida para 11 ciclos |
+| 1.2 | 27/11/2026 | Detalhes do SPI (MISO, bits reservados, VERSION) e do PLL mock (faixa de lock, captura do divisor, liberação sem glitch) conforme a implementação |
