@@ -1,0 +1,15 @@
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Nov 27 14:39 2026
+=== minisoc_spi_tb ===
+  PLL /1: travou; periodo do sys_clk = 0.500 ns
+  PLL /2: travou; periodo do sys_clk = 1.000 ns
+  PLL /4: travou; periodo do sys_clk = 2.000 ns
+  PLL /8: travou; periodo do sys_clk = 4.000 ns
+PASS: SPI, banco de registradores e PLL mock (159 verificacoes)
+$finish called from file "tb/minisoc_spi_tb.sv", line 344.
+$finish at simulation time            286369750
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 286369750 ps
+CPU Time:      0.540 seconds;       Data structure size:   0.0Mb
+Fri Nov 27 14:39:51 2026
