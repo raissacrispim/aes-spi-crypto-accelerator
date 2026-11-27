@@ -25,7 +25,8 @@ TESTS = minisoc_aes_sbox_tb \
         minisoc_aes_sub_shift_tb \
         minisoc_aes_round_tb \
         minisoc_aes_dp_tb \
-        minisoc_spi_tb
+        minisoc_spi_tb \
+        minisoc_aes_top_tb
 
 # Modulos analisados pelo lint (cada um como topo)
 LINT_TOPS = minisoc_aes_sub_bytes \
@@ -38,7 +39,9 @@ LINT_TOPS = minisoc_aes_sub_bytes \
             minisoc_aes_key_exp \
             minisoc_aes_dp \
             minisoc_spi \
-            minisoc_pll_mock
+            minisoc_pll_mock \
+            minisoc_memory \
+            minisoc_aes_top
 
 LINT_TARGETS = $(addprefix lint-,$(LINT_TOPS))
 SIM_TARGETS  = $(addprefix sim-,$(TESTS))

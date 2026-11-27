@@ -115,6 +115,7 @@ Os arquivos gerados ficam em `build/` (não versionado). Os logs ficam em
 | `minisoc_aes_round_tb` | MixColumns, InvMixColumns e AddRoundKey (Apêndices B e C.1) e cifragem/decriptação completas encadeando todas as transformações |
 | `minisoc_aes_dp_tb` | expansão de chave e datapath AES-128: round keys (Apêndices A.1 e C.1), cifra e decifra (Apêndices B e C.1 e 8 vetores de um modelo Python), latência e start durante busy |
 | `minisoc_spi_tb` | front-end SPI e banco de registradores (escrita/leitura de todos os registradores, somente leitura, START write-one-pulse, endereço não mapeado) e PLL mock nos quatro divisores |
+| `minisoc_aes_top_tb` | AES engine com a memória compartilhada: ECB, CBC e CTR, cifra e decifra, com 1, 2 e 256 blocos comparados com um modelo Python; configurações inválidas (ERROR), DONE/BUSY/BLOCKS_DONE e START durante BUSY |
 
 ## Resultado esperado
 
@@ -153,7 +154,8 @@ grep -h "PASS\|FAIL" docs/reports/logs/sim_*.log
 | 3 | `w03-uarch-v1.0` | microarquitetura v1.0 + todas as transformações de rodada |
 | 4 | `w04-dp-v1.0` | expansão de chave + datapath AES-128 (cifra e decifra) |
 | 5 | `w05-spi-v1.0` | SPI front-end + banco de registradores + PLL mock |
+| 6 | `w06-engine-v1.0` | AES engine (ECB, CBC, CTR) + memória compartilhada |
 
 ## Status
 
-Semana 5 concluída. Próxima etapa: Semana 6 — AES engine (ECB, CBC, CTR) e memória compartilhada.
+Semana 6 concluída. Próxima etapa: Semana 7 — integração do top-level e RTL v1.0.

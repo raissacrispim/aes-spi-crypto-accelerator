@@ -58,11 +58,11 @@ Cada entrega é identificada por *tag* e acompanhada de
 
 ## Semana 6 — AES engine e memória compartilhada (27/11)
 
-- [ ] `minisoc_memory` (§7): 1024 × 32, single-port, ownership por MEM_SEL_AES.
-- [ ] `minisoc_aes_top` (§8): captura no START, leitura/escrita in-place, BUSY/DONE/ERROR/BLOCKS_DONE.
-- [ ] Modos ECB, CBC e CTR, cifragem e decriptação.
-- [ ] Detecção de configuração inválida (NUM_BLOCKS, MODE).
-- [ ] Modelo de referência em software e testbench com 1, 2 e 256 blocos.
+- [x] `minisoc_memory` (§7): 1024 × 32, single-port, ownership por MEM_SEL_AES.
+- [x] `minisoc_aes_top` (§8): captura no START, leitura/escrita in-place, BUSY/DONE/ERROR/BLOCKS_DONE.
+- [x] Modos ECB, CBC e CTR, cifragem e decriptação.
+- [x] Detecção de configuração inválida (NUM_BLOCKS, MODE).
+- [x] Modelo de referência em software e testbench com 1, 2 e 256 blocos.
 
 **Aceite:** ECB, CBC e CTR conferem nos dois sentidos; ERROR nas configurações inválidas; lint sem erros.
 

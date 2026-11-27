@@ -214,8 +214,9 @@ stateDiagram-v2
     CHECK --> FINISH: configuração inválida / ERROR=1
     CHECK --> KEY_EXP: configuração válida
     KEY_EXP --> READ: 11 round keys prontas
-    READ --> RUN: 4 palavras lidas
-    RUN --> WRITE: datapath done
+    READ --> RUN_START: 4 palavras lidas
+    RUN_START --> RUN_WAIT
+    RUN_WAIT --> WRITE: datapath done
     WRITE --> NEXT: 4 palavras escritas
     NEXT --> READ: blk menor que NUM_BLOCKS
     NEXT --> FINISH: blk igual a NUM_BLOCKS
@@ -224,13 +225,13 @@ stateDiagram-v2
 
 | Estado | Ações | Duração (ciclos de `sys_clk`) |
 |--------|-------|-------------------------------|
-| `IDLE` | `BUSY = 0`; aguarda START | — |
-| `CHECK` | captura KEY, IV, COUNTER, MODE, DECRYPT, NUM_BLOCKS (BG §8.3); limpa DONE, ERROR, BLOCKS_DONE; valida NUM_BLOCKS ∈ 1..256 e MODE ∈ 000..101 | 1 |
+| `IDLE` | `BUSY = 0`; aguarda START; no START captura KEY, IV, COUNTER, MODE, DECRYPT, NUM_BLOCKS (BG §8.3), limpa DONE, ERROR, BLOCKS_DONE e sobe BUSY | — |
+| `CHECK` | valida NUM_BLOCKS ∈ 1..256 e MODE implementado (v1.0: 000, 001, 101); inválida → ERROR; válida → dispara a expansão de chave | 1 |
 | `KEY_EXP` | dispara a expansão de chave e aguarda | 11 |
 | `READ` | lê as palavras `4·blk + 0..3` e monta o bloco (Word 0 = `[127:96]`) | 5 (memória síncrona, 1 ciclo de latência [Dúvida 2]) |
-| `RUN` | aplica o encadeamento de entrada, inicia o datapath e aguarda `o_done` | 11 + 1 |
-| `WRITE` | aplica o encadeamento de saída e escreve as 4 palavras no mesmo endereço | 4 |
-| `NEXT` | atualiza `chain_q`/contador, `blk++`, `BLOCKS_DONE++` | 1 |
+| `RUN_START` / `RUN_WAIT` | aplica o encadeamento de entrada, inicia o datapath, aguarda `o_done`, aplica o encadeamento de saída e atualiza `chain_q`/contador | 1 + 11 |
+| `WRITE` | escreve as 4 palavras no mesmo endereço | 4 |
+| `NEXT` | `blk++`, `BLOCKS_DONE++` | 1 |
 | `FINISH` | `DONE = 1` (sticky até o próximo START aceito), `BUSY = 0` | 1 |
 
 - **Endereçamento:** o bloco *i* ocupa os endereços `4i .. 4i+3`, a partir do
@@ -239,8 +240,10 @@ stateDiagram-v2
   memória (BG §8.2). Hipótese: `DONE` também é sinalizado, para que o software
   que espera por DONE (BG §9, passo 12) não fique preso [Dúvida 11].
 - **START enquanto BUSY:** ignorado [Dúvida 10].
-- **Desempenho estimado:** ~23 ciclos por bloco + 12 por operação; 256 blocos
-  ≈ 5 900 ciclos de `sys_clk`.
+- **Modos não implementados na v1.0** (PCBC, CFB, OFB): tratados como
+  configuração inválida até a v1.1 (Semana 10).
+- **Desempenho medido:** 22 ciclos por bloco + ~14 por operação; 256 blocos
+  em 5 646 ciclos de `sys_clk`.
 
 ## 4. SPI front-end e banco de registradores (`minisoc_spi`)
 
@@ -360,8 +363,8 @@ sequenceDiagram
   `wr_en = 1`; leitura com o dado disponível no ciclo seguinte [Dúvida 2].
 - Mux de ownership por `MEM_SEL_AES`: 0 → interface MEMORY DATA (`mem_clk`),
   1 → AES engine (`sys_clk`).
-- `mem_o_data` com `MEM_SEL_AES = 1`: mantém o último valor da memória
-  [Dúvida 3].
+- `mem_o_data` com `MEM_SEL_AES = 1`: mantém o último valor lido — o
+  registrador de leitura é compartilhado pelos dois lados [Dúvida 3].
 
 ## 8. Verificação planejada
 
@@ -388,3 +391,4 @@ Semana 2 e serão confirmadas com o instrutor. Acrescenta-se:
 | 1.0 | 06/11/2026 | Primeira versão: datapath iterativo, expansão pré-computada, FSM, CDC e reset |
 | 1.1 | 13/11/2026 | Interfaces do `minisoc_aes_dp` e do `minisoc_aes_key_exp` conforme a implementação; latência da expansão corrigida para 11 ciclos |
 | 1.2 | 27/11/2026 | Detalhes do SPI (MISO, bits reservados, VERSION) e do PLL mock (faixa de lock, captura do divisor, liberação sem glitch) conforme a implementação |
+| 1.3 | 27/11/2026 | FSM do `minisoc_aes_top` conforme a implementação (captura no IDLE, RUN em dois estados, desempenho medido); modos não implementados na v1.0 tratados como inválidos; memória com registrador de leitura compartilhado |
