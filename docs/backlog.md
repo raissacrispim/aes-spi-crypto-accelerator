@@ -52,7 +52,7 @@ Cada entrega é identificada por *tag* e acompanhada de
 - [x] `minisoc_pll_mock` (§4.1): 2 GHz, enable, PLL_DIV_SEL, lock pseudoaleatório.
 - [x] Testbench: leitura/escrita de todos os registradores; PLL até PLL_LOCKED (passos 8 e 9 da §9).
 
-- [ ] Execução com VCS/SpyGlass, logs e relatório `semana_05.md` completos.
+- [x] Execução com VCS/SpyGlass, logs e relatório `semana_05.md` completos.
 
 **Aceite:** registradores R/W escritos e lidos; R não alterados; PLL trava nos quatro divisores; lint sem erros e avisos justificados.
 

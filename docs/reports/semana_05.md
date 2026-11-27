@@ -93,11 +93,15 @@ corretamente, não muda o comportamento.
 
 | Etapa | Resultado |
 |-------|-----------|
-| `minisoc_spi_tb` | <!-- preencher: PASS (159 verificacoes) --> |
-| Testbenches anteriores (4) | <!-- preencher --> |
-| Lint `minisoc_spi` | <!-- preencher --> |
-| Lint `minisoc_pll_mock` | <!-- preencher --> |
-| Lint dos demais módulos | <!-- preencher --> |
+| `minisoc_spi_tb` | **PASS** — 159 verificações; PLL travou em /1, /2, /4 e /8 com períodos de 0,5 / 1 / 2 / 4 ns |
+| Testbenches anteriores (4) | **PASS** — 514 + 20 + 21 + 84 verificações |
+| Lint `minisoc_spi` | 0 fatal, 0 error, 0 warning, 2 infos (após a correção da seção 4) |
+| Lint `minisoc_pll_mock` | 0 fatal, 0 error, 0 warning, 2 infos |
+| Lint dos demais módulos (9) | 0 fatal, 0 error, 0 warning, 2 infos em cada |
+| Fluxo completo (`make test`) | `=== Fluxo concluido com sucesso ===` |
+
+Ferramentas: SpyGlass X-2025.06-SP2 e VCS X-2025.06-SP2, em 27/11/2026. Logs
+completos em `docs/reports/logs/`.
 
 ## 4. Problemas encontrados
 
