@@ -1,0 +1,16 @@
+Chronologic VCS simulator copyright 1991-2025
+Contains Synopsys proprietary information.
+Compiler version X-2025.06-SP2_Full64; Runtime version X-2025.06-SP2_Full64;  Dec 10 16:35 2026
+  caso 0 (MODE=000 DECRYPT=0 N=1, PLL /1) ok
+  caso 4 (MODE=000 DECRYPT=1 N=2, PLL /2) ok
+  caso 7 (MODE=001 DECRYPT=0 N=2, PLL /4) ok
+  caso 11 (MODE=001 DECRYPT=1 N=256, PLL /8) ok
+  caso 14 (MODE=101 DECRYPT=0 N=256, PLL /1) ok
+  caso 16 (MODE=101 DECRYPT=1 N=2, PLL /2) ok
+PASS: MiniSoC de ponta a ponta pelos 14 passos do BG 9 (2131 verificacoes)
+$finish called from file "tb/minisoc_top_tb.sv", line 319.
+$finish at simulation time            382570000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 382570000 ps
+CPU Time:      0.680 seconds;       Data structure size:   0.2Mb
+Thu Dec 10 16:35:02 2026
