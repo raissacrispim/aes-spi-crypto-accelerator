@@ -1,0 +1,41 @@
+# Restricoes de timing do MiniSoC AES (Semana 8, sintese inicial).
+#
+# Clocks do Block Guide (§3 e §4):
+#   clk      2 GHz   (referencia always-on)
+#   sys_clk  ate 2 GHz (saida do PLL mock; pior caso /1)
+#   spi_sclk ate 25 MHz
+#   mem_clk  ate 200 MHz
+# Os quatro clocks sao assincronos entre si (microarquitetura, secao 5.1); as
+# travessias sao feitas por sincronizadores, verificados na analise de CDC.
+
+set SYS_PERIOD [expr {[info exists ::env(SYS_PERIOD)] ? $::env(SYS_PERIOD) : 0.5}]
+
+create_clock -name clk      -period 0.5  [get_ports clk]
+create_clock -name spi_sclk -period 40.0 [get_ports spi_sclk]
+create_clock -name mem_clk  -period 5.0  [get_ports mem_clk]
+
+# sys_clk nasce na saida do PLL mock (caixa-preta na sintese)
+create_clock -name sys_clk  -period $SYS_PERIOD [get_pins u_pll/o_sys_clk]
+
+set_clock_groups -asynchronous \
+    -group {clk} -group {sys_clk} -group {spi_sclk} -group {mem_clk}
+
+# Incerteza (jitter + skew estimado antes do CTS): 5 % do periodo
+set_clock_uncertainty 0.025 [get_clocks clk]
+set_clock_uncertainty [expr {0.05 * $SYS_PERIOD}] [get_clocks sys_clk]
+set_clock_uncertainty 2.0   [get_clocks spi_sclk]
+set_clock_uncertainty 0.25  [get_clocks mem_clk]
+
+# Entradas e saidas: 30 % do periodo da interface consumido fora do chip
+set_input_delay  12.0 -clock spi_sclk [get_ports {spi_mosi spi_cs_n}]
+set_output_delay 12.0 -clock spi_sclk -clock_fall [get_ports spi_miso]
+set_input_delay  1.5  -clock mem_clk  [get_ports {mem_i_data* mem_i_wr_en mem_i_addr*}]
+set_output_delay 1.5  -clock mem_clk  [get_ports mem_o_data*]
+
+# rst_n e assincrono (sincronizado internamente)
+set_false_path -from [get_ports rst_n]
+
+# Ambiente: celula de acionamento e carga tipicas da biblioteca
+set_driving_cell -lib_cell INVX1_RVT [remove_from_collection [all_inputs] \
+    [get_ports {clk spi_sclk mem_clk}]]
+set_load 0.005 [all_outputs]

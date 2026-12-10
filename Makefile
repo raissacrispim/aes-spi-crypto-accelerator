@@ -7,6 +7,7 @@
 #   make lint-<modulo>             lint de um modulo (ex.: make lint-minisoc_aes_sub_bytes)
 #   make sim-<testbench>           um testbench (ex.: make sim-minisoc_aes_sbox_tb)
 #   make cdc                       analise de CDC do minisoc_top (SpyGlass), nos dois modos da memoria
+#   make syn                       sintese inicial do minisoc_top (Design Compiler)
 #   make clean                     remove os arquivos gerados
 #
 # Antes, carregar o ambiente Synopsys: source /Tools/synopsys-scripts/snps.sh
@@ -15,6 +16,7 @@ SHELL       := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 
 VCS      = vcs
+DC       = dc_shell
 SPYGLASS = spyglass
 
 RTL_F    = scripts/rtl.f
@@ -49,7 +51,7 @@ LINT_TOPS = minisoc_aes_sub_bytes \
 LINT_TARGETS = $(addprefix lint-,$(LINT_TOPS))
 SIM_TARGETS  = $(addprefix sim-,$(TESTS))
 
-.PHONY: all check-env lint sim cdc test clean $(CDC_TARGETS) $(LINT_TARGETS) $(SIM_TARGETS)
+.PHONY: all check-env lint sim cdc syn test clean $(CDC_TARGETS) $(LINT_TARGETS) $(SIM_TARGETS)
 
 all: test
 
@@ -90,6 +92,13 @@ $(CDC_TARGETS): cdc-%: check-env
 	@mkdir -p $(BUILD)/cdc_$* $(LOG_DIR)
 	@printf 'read_file -type sourcelist $(RTL_F)\nset_option enableSV yes\nset_option top minisoc_top\nset_option mthresh 65536\nread_file -type sgdc scripts/cdc/minisoc_top.sgdc\nread_file -type sgdc scripts/cdc/mem_sel_$*.sgdc\n' > $(BUILD)/cdc_$*/minisoc_top.prj
 	$(SPYGLASS) -batch -project $(BUILD)/cdc_$*/minisoc_top.prj -goals "cdc/cdc_setup_check,cdc/cdc_verify_struct" | tee $(LOG_DIR)/cdc_minisoc_top_$*.log
+
+# Sintese inicial do topo: relatorios em syn/reports/, netlist em build/syn/
+syn:
+	@command -v $(DC) >/dev/null || { echo "ERRO: '$(DC)' nao encontrado. Execute: source /Tools/synopsys-scripts/snps.sh"; exit 1; }
+	@echo "=== Design Compiler: minisoc_top ==="
+	@mkdir -p $(BUILD)/syn syn/reports
+	cd $(CURDIR) && $(DC) -64bit -f syn/scripts/dc.tcl | tee syn/reports/dc.log
 
 test: lint sim
 	@echo "=== Fluxo concluido com sucesso ==="

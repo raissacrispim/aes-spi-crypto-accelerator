@@ -37,3 +37,4 @@ scripts/lint/
 
 # Logs do fluxo versionados como evidência dos entregáveis
 !docs/reports/logs/*.log
+!syn/reports/*.log
