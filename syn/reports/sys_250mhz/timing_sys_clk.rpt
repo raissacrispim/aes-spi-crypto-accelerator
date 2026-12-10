@@ -1,0 +1,519 @@
+Warning: Design 'minisoc_top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -group sys_clk
+        -max_paths 5
+        -transition_time
+        -sort_by slack
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Thu Dec 10 17:45:30 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_aes/ctr_q_reg[2]
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/ctr_q_reg[63]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    70000                 saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_aes/ctr_q_reg[2]/CLK (DFFARX1_RVT)                    0.05      0.00 #     0.00 r
+  u_aes/ctr_q_reg[2]/QN (DFFARX1_RVT)                     0.02      0.08       0.08 r
+  u_aes/n2988 (net)                             1                   0.00       0.08 r
+  u_aes/U185/A3 (NOR3X0_RVT)                              0.02      0.13       0.21 r
+  u_aes/U185/Y (NOR3X0_RVT)                               0.02      0.05       0.26 f
+  u_aes/n171 (net)                              4                   0.00       0.26 f
+  u_aes/U186/A3 (AND3X1_RVT)                              0.02      0.12       0.38 f
+  u_aes/U186/Y (AND3X1_RVT)                               0.02      0.04       0.42 f
+  u_aes/n191 (net)                              2                   0.00       0.42 f
+  u_aes/U101/A2 (AND2X1_RVT)                              0.02      0.12       0.54 f
+  u_aes/U101/Y (AND2X1_RVT)                               0.02      0.03       0.57 f
+  u_aes/n131 (net)                              2                   0.00       0.57 f
+  u_aes/U99/A1 (NAND2X0_RVT)                              0.02      0.12       0.69 f
+  u_aes/U99/Y (NAND2X0_RVT)                               0.02      0.02       0.72 r
+  u_aes/n64 (net)                               1                   0.00       0.72 r
+  u_aes/U95/A1 (NOR2X0_RVT)                               0.02      0.11       0.83 r
+  u_aes/U95/Y (NOR2X0_RVT)                                0.01      0.05       0.87 f
+  u_aes/n183 (net)                              2                   0.00       0.87 f
+  u_aes/U210/A3 (AND3X1_RVT)                              0.01      0.10       0.97 f
+  u_aes/U210/Y (AND3X1_RVT)                               0.02      0.04       1.01 f
+  u_aes/n195 (net)                              2                   0.00       1.01 f
+  u_aes/U209/A1 (AND3X1_RVT)                              0.02      0.12       1.13 f
+  u_aes/U209/Y (AND3X1_RVT)                               0.02      0.04       1.17 f
+  u_aes/n1063 (net)                             2                   0.00       1.17 f
+  u_aes/U194/A3 (AND3X1_RVT)                              0.02      0.10       1.27 f
+  u_aes/U194/Y (AND3X1_RVT)                               0.02      0.04       1.32 f
+  u_aes/n589 (net)                              2                   0.00       1.32 f
+  u_aes/U212/A1 (AND3X1_RVT)                              0.02      0.12       1.43 f
+  u_aes/U212/Y (AND3X1_RVT)                               0.02      0.04       1.47 f
+  u_aes/n593 (net)                              2                   0.00       1.47 f
+  u_aes/U211/A1 (AND3X1_RVT)                              0.02      0.12       1.59 f
+  u_aes/U211/Y (AND3X1_RVT)                               0.02      0.04       1.63 f
+  u_aes/n1078 (net)                             2                   0.00       1.63 f
+  u_aes/U284/A1 (AND3X1_RVT)                              0.02      0.12       1.75 f
+  u_aes/U284/Y (AND3X1_RVT)                               0.02      0.04       1.79 f
+  u_aes/n1083 (net)                             2                   0.00       1.79 f
+  u_aes/U117/A3 (AND3X1_RVT)                              0.02      0.10       1.89 f
+  u_aes/U117/Y (AND3X1_RVT)                               0.02      0.04       1.93 f
+  u_aes/n179 (net)                              2                   0.00       1.93 f
+  u_aes/U114/A1 (NAND2X0_RVT)                             0.02      0.12       2.05 f
+  u_aes/U114/Y (NAND2X0_RVT)                              0.05      0.04       2.09 r
+  u_aes/n73 (net)                               4                   0.00       2.09 r
+  u_aes/U47/A4 (NOR4X1_RVT)                               0.05      0.17       2.27 r
+  u_aes/U47/Y (NOR4X1_RVT)                                0.02      0.06       2.33 f
+  u_aes/n636 (net)                              2                   0.00       2.33 f
+  u_aes/U188/A1 (AND3X1_RVT)                              0.02      0.12       2.45 f
+  u_aes/U188/Y (AND3X1_RVT)                               0.02      0.04       2.48 f
+  u_aes/n641 (net)                              2                   0.00       2.48 f
+  u_aes/U190/A1 (AND3X1_RVT)                              0.02      0.12       2.60 f
+  u_aes/U190/Y (AND3X1_RVT)                               0.02      0.04       2.64 f
+  u_aes/n645 (net)                              2                   0.00       2.64 f
+  u_aes/U108/A3 (AND3X1_RVT)                              0.02      0.10       2.74 f
+  u_aes/U108/Y (AND3X1_RVT)                               0.02      0.04       2.78 f
+  u_aes/n1164 (net)                             2                   0.00       2.78 f
+  u_aes/U106/A1 (AND2X1_RVT)                              0.02      0.13       2.92 f
+  u_aes/U106/Y (AND2X1_RVT)                               0.02      0.04       2.95 f
+  u_aes/n1174 (net)                             5                   0.00       2.95 f
+  u_aes/U104/A1 (OAI21X1_RVT)                             0.02      0.15       3.10 f
+  u_aes/U104/Y (OAI21X1_RVT)                              0.02      0.07       3.17 r
+  u_aes/n1178 (net)                             2                   0.00       3.17 r
+  u_aes/U2081/A3 (AO21X1_RVT)                             0.02      0.12       3.29 r
+  u_aes/U2081/Y (AO21X1_RVT)                              0.03      0.03       3.32 r
+  u_aes/n1181 (net)                             3                   0.00       3.32 r
+  u_aes/U214/A3 (OAI221X1_RVT)                            0.03      0.13       3.45 r
+  u_aes/U214/Y (OAI221X1_RVT)                             0.02      0.06       3.51 f
+  u_aes/n1186 (net)                             1                   0.00       3.51 f
+  u_aes/U247/A1 (NAND3X0_RVT)                             0.02      0.12       3.63 f
+  u_aes/U247/Y (NAND3X0_RVT)                              0.02      0.02       3.65 r
+  u_aes/n1924 (net)                             1                   0.00       3.65 r
+  u_aes/ctr_q_reg[63]/D (DFFARX1_RVT)                     0.02      0.10       3.75 r
+  data arrival time                                                            3.75
+
+  clock sys_clk (rise edge)                                         4.00       4.00
+  clock network delay (ideal)                                       0.00       4.00
+  clock uncertainty                                                -0.20       3.80
+  u_aes/ctr_q_reg[63]/CLK (DFFARX1_RVT)                             0.00       3.80 r
+  library setup time                                               -0.03       3.77
+  data required time                                                           3.77
+  ------------------------------------------------------------------------------------
+  data required time                                                           3.77
+  data arrival time                                                           -3.75
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.02
+
+
+  Startpoint: u_aes/ctr_q_reg[2]
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/ctr_q_reg[62]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    70000                 saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_aes/ctr_q_reg[2]/CLK (DFFARX1_RVT)                    0.05      0.00 #     0.00 r
+  u_aes/ctr_q_reg[2]/QN (DFFARX1_RVT)                     0.02      0.08       0.08 r
+  u_aes/n2988 (net)                             1                   0.00       0.08 r
+  u_aes/U185/A3 (NOR3X0_RVT)                              0.02      0.13       0.21 r
+  u_aes/U185/Y (NOR3X0_RVT)                               0.02      0.05       0.26 f
+  u_aes/n171 (net)                              4                   0.00       0.26 f
+  u_aes/U186/A3 (AND3X1_RVT)                              0.02      0.12       0.38 f
+  u_aes/U186/Y (AND3X1_RVT)                               0.02      0.04       0.42 f
+  u_aes/n191 (net)                              2                   0.00       0.42 f
+  u_aes/U101/A2 (AND2X1_RVT)                              0.02      0.12       0.54 f
+  u_aes/U101/Y (AND2X1_RVT)                               0.02      0.03       0.57 f
+  u_aes/n131 (net)                              2                   0.00       0.57 f
+  u_aes/U99/A1 (NAND2X0_RVT)                              0.02      0.12       0.69 f
+  u_aes/U99/Y (NAND2X0_RVT)                               0.02      0.02       0.72 r
+  u_aes/n64 (net)                               1                   0.00       0.72 r
+  u_aes/U95/A1 (NOR2X0_RVT)                               0.02      0.11       0.83 r
+  u_aes/U95/Y (NOR2X0_RVT)                                0.01      0.05       0.87 f
+  u_aes/n183 (net)                              2                   0.00       0.87 f
+  u_aes/U210/A3 (AND3X1_RVT)                              0.01      0.10       0.97 f
+  u_aes/U210/Y (AND3X1_RVT)                               0.02      0.04       1.01 f
+  u_aes/n195 (net)                              2                   0.00       1.01 f
+  u_aes/U209/A1 (AND3X1_RVT)                              0.02      0.12       1.13 f
+  u_aes/U209/Y (AND3X1_RVT)                               0.02      0.04       1.17 f
+  u_aes/n1063 (net)                             2                   0.00       1.17 f
+  u_aes/U194/A3 (AND3X1_RVT)                              0.02      0.10       1.27 f
+  u_aes/U194/Y (AND3X1_RVT)                               0.02      0.04       1.32 f
+  u_aes/n589 (net)                              2                   0.00       1.32 f
+  u_aes/U212/A1 (AND3X1_RVT)                              0.02      0.12       1.43 f
+  u_aes/U212/Y (AND3X1_RVT)                               0.02      0.04       1.47 f
+  u_aes/n593 (net)                              2                   0.00       1.47 f
+  u_aes/U211/A1 (AND3X1_RVT)                              0.02      0.12       1.59 f
+  u_aes/U211/Y (AND3X1_RVT)                               0.02      0.04       1.63 f
+  u_aes/n1078 (net)                             2                   0.00       1.63 f
+  u_aes/U284/A1 (AND3X1_RVT)                              0.02      0.12       1.75 f
+  u_aes/U284/Y (AND3X1_RVT)                               0.02      0.04       1.79 f
+  u_aes/n1083 (net)                             2                   0.00       1.79 f
+  u_aes/U117/A3 (AND3X1_RVT)                              0.02      0.10       1.89 f
+  u_aes/U117/Y (AND3X1_RVT)                               0.02      0.04       1.93 f
+  u_aes/n179 (net)                              2                   0.00       1.93 f
+  u_aes/U114/A1 (NAND2X0_RVT)                             0.02      0.12       2.05 f
+  u_aes/U114/Y (NAND2X0_RVT)                              0.05      0.04       2.09 r
+  u_aes/n73 (net)                               4                   0.00       2.09 r
+  u_aes/U47/A4 (NOR4X1_RVT)                               0.05      0.17       2.27 r
+  u_aes/U47/Y (NOR4X1_RVT)                                0.02      0.06       2.33 f
+  u_aes/n636 (net)                              2                   0.00       2.33 f
+  u_aes/U188/A1 (AND3X1_RVT)                              0.02      0.12       2.45 f
+  u_aes/U188/Y (AND3X1_RVT)                               0.02      0.04       2.48 f
+  u_aes/n641 (net)                              2                   0.00       2.48 f
+  u_aes/U190/A1 (AND3X1_RVT)                              0.02      0.12       2.60 f
+  u_aes/U190/Y (AND3X1_RVT)                               0.02      0.04       2.64 f
+  u_aes/n645 (net)                              2                   0.00       2.64 f
+  u_aes/U108/A3 (AND3X1_RVT)                              0.02      0.10       2.74 f
+  u_aes/U108/Y (AND3X1_RVT)                               0.02      0.04       2.78 f
+  u_aes/n1164 (net)                             2                   0.00       2.78 f
+  u_aes/U106/A1 (AND2X1_RVT)                              0.02      0.13       2.92 f
+  u_aes/U106/Y (AND2X1_RVT)                               0.02      0.04       2.95 f
+  u_aes/n1174 (net)                             5                   0.00       2.95 f
+  u_aes/U176/A2 (AND4X1_RVT)                              0.02      0.13       3.09 f
+  u_aes/U176/Y (AND4X1_RVT)                               0.03      0.05       3.14 f
+  u_aes/n1179 (net)                             2                   0.00       3.14 f
+  u_aes/U2082/A2 (AND2X1_RVT)                             0.03      0.12       3.26 f
+  u_aes/U2082/Y (AND2X1_RVT)                              0.02      0.04       3.29 f
+  u_aes/n1182 (net)                             2                   0.00       3.29 f
+  u_aes/U2083/A3 (AO22X1_RVT)                             0.02      0.12       3.41 f
+  u_aes/U2083/Y (AO22X1_RVT)                              0.02      0.03       3.44 f
+  u_aes/n1180 (net)                             1                   0.00       3.44 f
+  u_aes/U213/A3 (AO21X1_RVT)                              0.02      0.10       3.54 f
+  u_aes/U213/Y (AO21X1_RVT)                               0.01      0.03       3.56 f
+  u_aes/n1925 (net)                             1                   0.00       3.56 f
+  u_aes/ctr_q_reg[62]/D (DFFARX1_RVT)                     0.01      0.10       3.67 f
+  data arrival time                                                            3.67
+
+  clock sys_clk (rise edge)                                         4.00       4.00
+  clock network delay (ideal)                                       0.00       4.00
+  clock uncertainty                                                -0.20       3.80
+  u_aes/ctr_q_reg[62]/CLK (DFFARX1_RVT)                             0.00       3.80 r
+  library setup time                                               -0.02       3.78
+  data required time                                                           3.78
+  ------------------------------------------------------------------------------------
+  data required time                                                           3.78
+  data arrival time                                                           -3.67
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.12
+
+
+  Startpoint: u_aes/ctr_q_reg[2]
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/ctr_q_reg[60]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    70000                 saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_aes/ctr_q_reg[2]/CLK (DFFARX1_RVT)                    0.05      0.00 #     0.00 r
+  u_aes/ctr_q_reg[2]/QN (DFFARX1_RVT)                     0.02      0.08       0.08 r
+  u_aes/n2988 (net)                             1                   0.00       0.08 r
+  u_aes/U185/A3 (NOR3X0_RVT)                              0.02      0.13       0.21 r
+  u_aes/U185/Y (NOR3X0_RVT)                               0.02      0.05       0.26 f
+  u_aes/n171 (net)                              4                   0.00       0.26 f
+  u_aes/U186/A3 (AND3X1_RVT)                              0.02      0.12       0.38 f
+  u_aes/U186/Y (AND3X1_RVT)                               0.02      0.04       0.42 f
+  u_aes/n191 (net)                              2                   0.00       0.42 f
+  u_aes/U101/A2 (AND2X1_RVT)                              0.02      0.12       0.54 f
+  u_aes/U101/Y (AND2X1_RVT)                               0.02      0.03       0.57 f
+  u_aes/n131 (net)                              2                   0.00       0.57 f
+  u_aes/U99/A1 (NAND2X0_RVT)                              0.02      0.12       0.69 f
+  u_aes/U99/Y (NAND2X0_RVT)                               0.02      0.02       0.72 r
+  u_aes/n64 (net)                               1                   0.00       0.72 r
+  u_aes/U95/A1 (NOR2X0_RVT)                               0.02      0.11       0.83 r
+  u_aes/U95/Y (NOR2X0_RVT)                                0.01      0.05       0.87 f
+  u_aes/n183 (net)                              2                   0.00       0.87 f
+  u_aes/U210/A3 (AND3X1_RVT)                              0.01      0.10       0.97 f
+  u_aes/U210/Y (AND3X1_RVT)                               0.02      0.04       1.01 f
+  u_aes/n195 (net)                              2                   0.00       1.01 f
+  u_aes/U209/A1 (AND3X1_RVT)                              0.02      0.12       1.13 f
+  u_aes/U209/Y (AND3X1_RVT)                               0.02      0.04       1.17 f
+  u_aes/n1063 (net)                             2                   0.00       1.17 f
+  u_aes/U194/A3 (AND3X1_RVT)                              0.02      0.10       1.27 f
+  u_aes/U194/Y (AND3X1_RVT)                               0.02      0.04       1.32 f
+  u_aes/n589 (net)                              2                   0.00       1.32 f
+  u_aes/U212/A1 (AND3X1_RVT)                              0.02      0.12       1.43 f
+  u_aes/U212/Y (AND3X1_RVT)                               0.02      0.04       1.47 f
+  u_aes/n593 (net)                              2                   0.00       1.47 f
+  u_aes/U211/A1 (AND3X1_RVT)                              0.02      0.12       1.59 f
+  u_aes/U211/Y (AND3X1_RVT)                               0.02      0.04       1.63 f
+  u_aes/n1078 (net)                             2                   0.00       1.63 f
+  u_aes/U284/A1 (AND3X1_RVT)                              0.02      0.12       1.75 f
+  u_aes/U284/Y (AND3X1_RVT)                               0.02      0.04       1.79 f
+  u_aes/n1083 (net)                             2                   0.00       1.79 f
+  u_aes/U117/A3 (AND3X1_RVT)                              0.02      0.10       1.89 f
+  u_aes/U117/Y (AND3X1_RVT)                               0.02      0.04       1.93 f
+  u_aes/n179 (net)                              2                   0.00       1.93 f
+  u_aes/U114/A1 (NAND2X0_RVT)                             0.02      0.12       2.05 f
+  u_aes/U114/Y (NAND2X0_RVT)                              0.05      0.04       2.09 r
+  u_aes/n73 (net)                               4                   0.00       2.09 r
+  u_aes/U47/A4 (NOR4X1_RVT)                               0.05      0.17       2.27 r
+  u_aes/U47/Y (NOR4X1_RVT)                                0.02      0.06       2.33 f
+  u_aes/n636 (net)                              2                   0.00       2.33 f
+  u_aes/U188/A1 (AND3X1_RVT)                              0.02      0.12       2.45 f
+  u_aes/U188/Y (AND3X1_RVT)                               0.02      0.04       2.48 f
+  u_aes/n641 (net)                              2                   0.00       2.48 f
+  u_aes/U190/A1 (AND3X1_RVT)                              0.02      0.12       2.60 f
+  u_aes/U190/Y (AND3X1_RVT)                               0.02      0.04       2.64 f
+  u_aes/n645 (net)                              2                   0.00       2.64 f
+  u_aes/U108/A3 (AND3X1_RVT)                              0.02      0.10       2.74 f
+  u_aes/U108/Y (AND3X1_RVT)                               0.02      0.04       2.78 f
+  u_aes/n1164 (net)                             2                   0.00       2.78 f
+  u_aes/U106/A1 (AND2X1_RVT)                              0.02      0.13       2.92 f
+  u_aes/U106/Y (AND2X1_RVT)                               0.02      0.04       2.95 f
+  u_aes/n1174 (net)                             5                   0.00       2.95 f
+  u_aes/U175/A1 (OA21X1_RVT)                              0.02      0.15       3.11 f
+  u_aes/U175/Y (OA21X1_RVT)                               0.03      0.05       3.15 f
+  u_aes/n1170 (net)                             3                   0.00       3.15 f
+  u_aes/U2079/A1 (AO221X1_RVT)                            0.03      0.13       3.29 f
+  u_aes/U2079/Y (AO221X1_RVT)                             0.02      0.06       3.34 f
+  u_aes/n1171 (net)                             1                   0.00       3.34 f
+  u_aes/U173/A3 (NAND3X0_RVT)                             0.02      0.10       3.44 f
+  u_aes/U173/Y (NAND3X0_RVT)                              0.03      0.02       3.47 r
+  u_aes/n1927 (net)                             1                   0.00       3.47 r
+  u_aes/ctr_q_reg[60]/D (DFFARX1_RVT)                     0.03      0.10       3.57 r
+  data arrival time                                                            3.57
+
+  clock sys_clk (rise edge)                                         4.00       4.00
+  clock network delay (ideal)                                       0.00       4.00
+  clock uncertainty                                                -0.20       3.80
+  u_aes/ctr_q_reg[60]/CLK (DFFARX1_RVT)                             0.00       3.80 r
+  library setup time                                               -0.03       3.77
+  data required time                                                           3.77
+  ------------------------------------------------------------------------------------
+  data required time                                                           3.77
+  data arrival time                                                           -3.57
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.20
+
+
+  Startpoint: u_aes/ctr_q_reg[2]
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/ctr_q_reg[42]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    70000                 saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_aes/ctr_q_reg[2]/CLK (DFFARX1_RVT)                    0.05      0.00 #     0.00 r
+  u_aes/ctr_q_reg[2]/QN (DFFARX1_RVT)                     0.02      0.08       0.08 r
+  u_aes/n2988 (net)                             1                   0.00       0.08 r
+  u_aes/U185/A3 (NOR3X0_RVT)                              0.02      0.13       0.21 r
+  u_aes/U185/Y (NOR3X0_RVT)                               0.02      0.05       0.26 f
+  u_aes/n171 (net)                              4                   0.00       0.26 f
+  u_aes/U186/A3 (AND3X1_RVT)                              0.02      0.12       0.38 f
+  u_aes/U186/Y (AND3X1_RVT)                               0.02      0.04       0.42 f
+  u_aes/n191 (net)                              2                   0.00       0.42 f
+  u_aes/U101/A2 (AND2X1_RVT)                              0.02      0.12       0.54 f
+  u_aes/U101/Y (AND2X1_RVT)                               0.02      0.03       0.57 f
+  u_aes/n131 (net)                              2                   0.00       0.57 f
+  u_aes/U99/A1 (NAND2X0_RVT)                              0.02      0.12       0.69 f
+  u_aes/U99/Y (NAND2X0_RVT)                               0.02      0.02       0.72 r
+  u_aes/n64 (net)                               1                   0.00       0.72 r
+  u_aes/U95/A1 (NOR2X0_RVT)                               0.02      0.11       0.83 r
+  u_aes/U95/Y (NOR2X0_RVT)                                0.01      0.05       0.87 f
+  u_aes/n183 (net)                              2                   0.00       0.87 f
+  u_aes/U210/A3 (AND3X1_RVT)                              0.01      0.10       0.97 f
+  u_aes/U210/Y (AND3X1_RVT)                               0.02      0.04       1.01 f
+  u_aes/n195 (net)                              2                   0.00       1.01 f
+  u_aes/U209/A1 (AND3X1_RVT)                              0.02      0.12       1.13 f
+  u_aes/U209/Y (AND3X1_RVT)                               0.02      0.04       1.17 f
+  u_aes/n1063 (net)                             2                   0.00       1.17 f
+  u_aes/U194/A3 (AND3X1_RVT)                              0.02      0.10       1.27 f
+  u_aes/U194/Y (AND3X1_RVT)                               0.02      0.04       1.32 f
+  u_aes/n589 (net)                              2                   0.00       1.32 f
+  u_aes/U212/A1 (AND3X1_RVT)                              0.02      0.12       1.43 f
+  u_aes/U212/Y (AND3X1_RVT)                               0.02      0.04       1.47 f
+  u_aes/n593 (net)                              2                   0.00       1.47 f
+  u_aes/U211/A1 (AND3X1_RVT)                              0.02      0.12       1.59 f
+  u_aes/U211/Y (AND3X1_RVT)                               0.02      0.04       1.63 f
+  u_aes/n1078 (net)                             2                   0.00       1.63 f
+  u_aes/U284/A1 (AND3X1_RVT)                              0.02      0.12       1.75 f
+  u_aes/U284/Y (AND3X1_RVT)                               0.02      0.04       1.79 f
+  u_aes/n1083 (net)                             2                   0.00       1.79 f
+  u_aes/U117/A3 (AND3X1_RVT)                              0.02      0.10       1.89 f
+  u_aes/U117/Y (AND3X1_RVT)                               0.02      0.04       1.93 f
+  u_aes/n179 (net)                              2                   0.00       1.93 f
+  u_aes/U183/A (NBUFFX2_RVT)                              0.02      0.12       2.05 f
+  u_aes/U183/Y (NBUFFX2_RVT)                              0.02      0.03       2.08 f
+  u_aes/n1088 (net)                             4                   0.00       2.08 f
+  u_aes/U112/A (INVX0_RVT)                                0.02      0.15       2.24 f
+  u_aes/U112/Y (INVX0_RVT)                                0.03      0.03       2.27 r
+  u_aes/n71 (net)                               5                   0.00       2.27 r
+  u_aes/U111/A2 (NOR2X0_RVT)                              0.03      0.20       2.47 r
+  u_aes/U111/Y (NOR2X0_RVT)                               0.02      0.05       2.51 f
+  u_aes/n609 (net)                              2                   0.00       2.51 f
+  u_aes/U166/A (INVX0_RVT)                                0.02      0.13       2.64 f
+  u_aes/U166/Y (INVX0_RVT)                                0.02      0.02       2.66 r
+  u_aes/n115 (net)                              3                   0.00       2.66 r
+  u_aes/U169/A1 (OR2X1_RVT)                               0.02      0.15       2.81 r
+  u_aes/U169/Y (OR2X1_RVT)                                0.01      0.03       2.84 r
+  u_aes/n116 (net)                              1                   0.00       2.84 r
+  u_aes/U171/A (INVX0_RVT)                                0.01      0.11       2.95 r
+  u_aes/U171/Y (INVX0_RVT)                                0.02      0.02       2.97 f
+  u_aes/n1123 (net)                             3                   0.00       2.97 f
+  u_aes/U922/A1 (OA21X1_RVT)                              0.02      0.13       3.10 f
+  u_aes/U922/Y (OA21X1_RVT)                               0.02      0.05       3.15 f
+  u_aes/n1125 (net)                             3                   0.00       3.15 f
+  u_aes/U923/A1 (AO221X1_RVT)                             0.02      0.13       3.28 f
+  u_aes/U923/Y (AO221X1_RVT)                              0.02      0.05       3.33 f
+  u_aes/n614 (net)                              1                   0.00       3.33 f
+  u_aes/U924/A3 (NAND3X0_RVT)                             0.02      0.10       3.43 f
+  u_aes/U924/Y (NAND3X0_RVT)                              0.03      0.02       3.45 r
+  u_aes/n1945 (net)                             1                   0.00       3.45 r
+  u_aes/ctr_q_reg[42]/D (DFFARX1_RVT)                     0.03      0.10       3.56 r
+  data arrival time                                                            3.56
+
+  clock sys_clk (rise edge)                                         4.00       4.00
+  clock network delay (ideal)                                       0.00       4.00
+  clock uncertainty                                                -0.20       3.80
+  u_aes/ctr_q_reg[42]/CLK (DFFARX1_RVT)                             0.00       3.80 r
+  library setup time                                               -0.03       3.77
+  data required time                                                           3.77
+  ------------------------------------------------------------------------------------
+  data required time                                                           3.77
+  data arrival time                                                           -3.56
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.21
+
+
+  Startpoint: u_aes/ctr_q_reg[2]
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_aes/ctr_q_reg[59]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_aes_top    70000                 saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock sys_clk (rise edge)                                         0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_aes/ctr_q_reg[2]/CLK (DFFARX1_RVT)                    0.05      0.00 #     0.00 r
+  u_aes/ctr_q_reg[2]/QN (DFFARX1_RVT)                     0.02      0.08       0.08 r
+  u_aes/n2988 (net)                             1                   0.00       0.08 r
+  u_aes/U185/A3 (NOR3X0_RVT)                              0.02      0.13       0.21 r
+  u_aes/U185/Y (NOR3X0_RVT)                               0.02      0.05       0.26 f
+  u_aes/n171 (net)                              4                   0.00       0.26 f
+  u_aes/U186/A3 (AND3X1_RVT)                              0.02      0.12       0.38 f
+  u_aes/U186/Y (AND3X1_RVT)                               0.02      0.04       0.42 f
+  u_aes/n191 (net)                              2                   0.00       0.42 f
+  u_aes/U101/A2 (AND2X1_RVT)                              0.02      0.12       0.54 f
+  u_aes/U101/Y (AND2X1_RVT)                               0.02      0.03       0.57 f
+  u_aes/n131 (net)                              2                   0.00       0.57 f
+  u_aes/U99/A1 (NAND2X0_RVT)                              0.02      0.12       0.69 f
+  u_aes/U99/Y (NAND2X0_RVT)                               0.02      0.02       0.72 r
+  u_aes/n64 (net)                               1                   0.00       0.72 r
+  u_aes/U95/A1 (NOR2X0_RVT)                               0.02      0.11       0.83 r
+  u_aes/U95/Y (NOR2X0_RVT)                                0.01      0.05       0.87 f
+  u_aes/n183 (net)                              2                   0.00       0.87 f
+  u_aes/U210/A3 (AND3X1_RVT)                              0.01      0.10       0.97 f
+  u_aes/U210/Y (AND3X1_RVT)                               0.02      0.04       1.01 f
+  u_aes/n195 (net)                              2                   0.00       1.01 f
+  u_aes/U209/A1 (AND3X1_RVT)                              0.02      0.12       1.13 f
+  u_aes/U209/Y (AND3X1_RVT)                               0.02      0.04       1.17 f
+  u_aes/n1063 (net)                             2                   0.00       1.17 f
+  u_aes/U194/A3 (AND3X1_RVT)                              0.02      0.10       1.27 f
+  u_aes/U194/Y (AND3X1_RVT)                               0.02      0.04       1.32 f
+  u_aes/n589 (net)                              2                   0.00       1.32 f
+  u_aes/U212/A1 (AND3X1_RVT)                              0.02      0.12       1.43 f
+  u_aes/U212/Y (AND3X1_RVT)                               0.02      0.04       1.47 f
+  u_aes/n593 (net)                              2                   0.00       1.47 f
+  u_aes/U211/A1 (AND3X1_RVT)                              0.02      0.12       1.59 f
+  u_aes/U211/Y (AND3X1_RVT)                               0.02      0.04       1.63 f
+  u_aes/n1078 (net)                             2                   0.00       1.63 f
+  u_aes/U284/A1 (AND3X1_RVT)                              0.02      0.12       1.75 f
+  u_aes/U284/Y (AND3X1_RVT)                               0.02      0.04       1.79 f
+  u_aes/n1083 (net)                             2                   0.00       1.79 f
+  u_aes/U117/A3 (AND3X1_RVT)                              0.02      0.10       1.89 f
+  u_aes/U117/Y (AND3X1_RVT)                               0.02      0.04       1.93 f
+  u_aes/n179 (net)                              2                   0.00       1.93 f
+  u_aes/U114/A1 (NAND2X0_RVT)                             0.02      0.12       2.05 f
+  u_aes/U114/Y (NAND2X0_RVT)                              0.05      0.04       2.09 r
+  u_aes/n73 (net)                               4                   0.00       2.09 r
+  u_aes/U47/A4 (NOR4X1_RVT)                               0.05      0.17       2.27 r
+  u_aes/U47/Y (NOR4X1_RVT)                                0.02      0.06       2.33 f
+  u_aes/n636 (net)                              2                   0.00       2.33 f
+  u_aes/U188/A1 (AND3X1_RVT)                              0.02      0.12       2.45 f
+  u_aes/U188/Y (AND3X1_RVT)                               0.02      0.04       2.48 f
+  u_aes/n641 (net)                              2                   0.00       2.48 f
+  u_aes/U190/A1 (AND3X1_RVT)                              0.02      0.12       2.60 f
+  u_aes/U190/Y (AND3X1_RVT)                               0.02      0.04       2.64 f
+  u_aes/n645 (net)                              2                   0.00       2.64 f
+  u_aes/U108/A3 (AND3X1_RVT)                              0.02      0.10       2.74 f
+  u_aes/U108/Y (AND3X1_RVT)                               0.02      0.04       2.78 f
+  u_aes/n1164 (net)                             2                   0.00       2.78 f
+  u_aes/U106/A1 (AND2X1_RVT)                              0.02      0.13       2.92 f
+  u_aes/U106/Y (AND2X1_RVT)                               0.02      0.04       2.95 f
+  u_aes/n1174 (net)                             5                   0.00       2.95 f
+  u_aes/U175/A1 (OA21X1_RVT)                              0.02      0.15       3.11 f
+  u_aes/U175/Y (OA21X1_RVT)                               0.03      0.05       3.15 f
+  u_aes/n1170 (net)                             3                   0.00       3.15 f
+  u_aes/U2075/A2 (AO22X1_RVT)                             0.03      0.12       3.28 f
+  u_aes/U2075/Y (AO22X1_RVT)                              0.02      0.04       3.32 f
+  u_aes/n1168 (net)                             1                   0.00       3.32 f
+  u_aes/U2077/A1 (NAND2X0_RVT)                            0.02      0.10       3.43 f
+  u_aes/U2077/Y (NAND2X0_RVT)                             0.03      0.02       3.45 r
+  u_aes/n1928 (net)                             1                   0.00       3.45 r
+  u_aes/ctr_q_reg[59]/D (DFFARX1_RVT)                     0.03      0.10       3.55 r
+  data arrival time                                                            3.55
+
+  clock sys_clk (rise edge)                                         4.00       4.00
+  clock network delay (ideal)                                       0.00       4.00
+  clock uncertainty                                                -0.20       3.80
+  u_aes/ctr_q_reg[59]/CLK (DFFARX1_RVT)                             0.00       3.80 r
+  library setup time                                               -0.03       3.77
+  data required time                                                           3.77
+  ------------------------------------------------------------------------------------
+  data required time                                                           3.77
+  data arrival time                                                           -3.55
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                  0.22
+
+
+1

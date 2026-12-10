@@ -1,0 +1,100 @@
+Warning: Design 'minisoc_top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : design
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Thu Dec 10 17:45:30 2026
+****************************************
+
+Design allows ideal nets on clock nets.
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+
+Local Link Library:
+
+    {/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db}
+
+Flip-Flop Types:
+
+    No flip-flop types specified.
+
+Latch Types:
+
+    No latch types specified.
+
+Operating Conditions:
+
+
+    Operating Condition Name : tt1p05v25c
+    Library : saed32rvt_tt1p05v25c
+    Process :   1.00
+    Temperature :  25.00
+    Voltage :  1.050
+    Interconnect Model : balanced_tree
+
+Wire Loading Model:
+
+    Selected automatically from the total cell area.
+
+Name           :   140000
+Location       :   saed32rvt_tt1p05v25c
+Resistance     :   0.01
+Capacitance    :   0.000143
+Area           :   0.01
+Slope          :   211.204
+Fanout   Length   Points Average Cap Std Deviation
+--------------------------------------------------------------
+     1    20.20
+     2    47.15
+     3    78.39
+     4   114.63
+     5   156.57
+     6   204.90
+     7   260.33
+     8   323.54
+     9   395.25
+    10   476.14
+    11   566.92
+    12   668.29
+    13   780.94
+    14   905.58
+    15  1042.89
+    16  1193.59
+    17  1358.37
+    18  1537.92
+    19  1732.95
+    20  1944.15
+
+
+
+Wire Loading Model Mode: enclosed.
+
+Timing Ranges:
+
+    No timing ranges specified.
+
+Pin Input Delays:
+
+    None specified.
+
+Pin Output Delays:
+
+    None specified.
+
+Disabled Timing Arcs:
+
+    No arcs disabled.
+
+Required Licenses:
+
+    DesignWare
+
+Design Parameters:
+
+    None specified.
+
+Information: This design contains black box (unknown) components. (RPT-8)
+1

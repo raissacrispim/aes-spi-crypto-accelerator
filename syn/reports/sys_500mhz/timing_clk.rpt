@@ -1,0 +1,274 @@
+Warning: Design 'minisoc_top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -group clk
+        -max_paths 5
+        -transition_time
+        -sort_by slack
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Thu Dec 10 17:43:28 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: bd_prev_q_reg[8]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bd_clk_q_reg[1]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  bd_prev_q_reg[8]/CLK (DFFARX2_RVT)       0.05      0.00       0.00 r
+  bd_prev_q_reg[8]/QN (DFFARX2_RVT)        0.03      0.09       0.09 r
+  n125 (net)                     2                   0.00       0.09 r
+  U73/A2 (XNOR2X1_RVT)                     0.03      0.25       0.33 r
+  U73/Y (XNOR2X1_RVT)                      0.03      0.07       0.41 f
+  n92 (net)                      3                   0.00       0.41 f
+  U74/A2 (XNOR3X2_RVT)                     0.03      0.27       0.68 f
+  U74/Y (XNOR3X2_RVT)                      0.04      0.11       0.79 f
+  n75 (net)                      3                   0.00       0.79 f
+  U101/A (NBUFFX2_RVT)                     0.04      0.15       0.94 f
+  U101/Y (NBUFFX2_RVT)                     0.02      0.04       0.98 f
+  n84 (net)                      3                   0.00       0.98 f
+  U102/A2 (XOR2X1_RVT)                     0.02      0.28       1.26 f
+  U102/Y (XOR2X1_RVT)                      0.02      0.07       1.33 r
+  n78 (net)                      1                   0.00       1.33 r
+  U105/A1 (AO21X1_RVT)                     0.02      0.11       1.44 r
+  U105/Y (AO21X1_RVT)                      0.02      0.04       1.48 r
+  n35 (net)                      1                   0.00       1.48 r
+  bd_clk_q_reg[1]/D (DFFARX1_RVT)          0.02      0.11       1.59 r
+  data arrival time                                             1.59
+
+  clock clk (rise edge)                              0.50       0.50
+  clock network delay (ideal)                        0.00       0.50
+  clock uncertainty                                 -0.03       0.47
+  bd_clk_q_reg[1]/CLK (DFFARX1_RVT)                  0.00       0.47 r
+  library setup time                                -0.03       0.45
+  data required time                                            0.45
+  ---------------------------------------------------------------------
+  data required time                                            0.45
+  data arrival time                                            -1.59
+  ---------------------------------------------------------------------
+  slack (VIOLATED)                                             -1.15
+
+
+  Startpoint: bd_prev_q_reg[3]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bd_clk_q_reg[2]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  bd_prev_q_reg[3]/CLK (DFFARX1_RVT)       0.05      0.00       0.00 r
+  bd_prev_q_reg[3]/Q (DFFARX1_RVT)         0.02      0.11       0.11 f
+  bd_prev_q[3] (net)             2                   0.00       0.11 f
+  U84/A2 (XOR2X1_RVT)                      0.02      0.25       0.36 f
+  U84/Y (XOR2X1_RVT)                       0.02      0.07       0.43 r
+  n59 (net)                      1                   0.00       0.43 r
+  U86/A3 (OR4X1_RVT)                       0.02      0.12       0.55 r
+  U86/Y (OR4X1_RVT)                        0.01      0.07       0.62 r
+  n65 (net)                      1                   0.00       0.62 r
+  U90/A2 (OR3X2_RVT)                       0.01      0.12       0.74 r
+  U90/Y (OR3X2_RVT)                        0.04      0.06       0.80 r
+  n97 (net)                     11                   0.00       0.80 r
+  U91/A (INVX0_RVT)                        0.04      0.31       1.11 r
+  U91/Y (INVX0_RVT)                        0.03      0.02       1.13 f
+  n100 (net)                     3                   0.00       1.13 f
+  U65/A1 (NOR2X0_RVT)                      0.03      0.16       1.29 f
+  U65/Y (NOR2X0_RVT)                       0.01      0.05       1.34 r
+  n80 (net)                      1                   0.00       1.34 r
+  U107/A3 (AO21X1_RVT)                     0.01      0.11       1.45 r
+  U107/Y (AO21X1_RVT)                      0.02      0.03       1.48 r
+  n36 (net)                      1                   0.00       1.48 r
+  bd_clk_q_reg[2]/D (DFFARX1_RVT)          0.02      0.11       1.59 r
+  data arrival time                                             1.59
+
+  clock clk (rise edge)                              0.50       0.50
+  clock network delay (ideal)                        0.00       0.50
+  clock uncertainty                                 -0.03       0.47
+  bd_clk_q_reg[2]/CLK (DFFARX1_RVT)                  0.00       0.47 r
+  library setup time                                -0.03       0.45
+  data required time                                            0.45
+  ---------------------------------------------------------------------
+  data required time                                            0.45
+  data arrival time                                            -1.59
+  ---------------------------------------------------------------------
+  slack (VIOLATED)                                             -1.14
+
+
+  Startpoint: bd_prev_q_reg[8]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bd_clk_q_reg[3]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  bd_prev_q_reg[8]/CLK (DFFARX2_RVT)       0.05      0.00       0.00 r
+  bd_prev_q_reg[8]/QN (DFFARX2_RVT)        0.03      0.09       0.09 r
+  n125 (net)                     2                   0.00       0.09 r
+  U73/A2 (XNOR2X1_RVT)                     0.03      0.25       0.33 r
+  U73/Y (XNOR2X1_RVT)                      0.03      0.08       0.41 r
+  n92 (net)                      3                   0.00       0.41 r
+  U74/A2 (XNOR3X2_RVT)                     0.03      0.28       0.69 r
+  U74/Y (XNOR3X2_RVT)                      0.04      0.11       0.80 r
+  n75 (net)                      3                   0.00       0.80 r
+  U96/A1 (XOR2X1_RVT)                      0.04      0.26       1.06 r
+  U96/Y (XOR2X1_RVT)                       0.02      0.06       1.13 f
+  n70 (net)                      1                   0.00       1.13 f
+  U70/A1 (NOR2X0_RVT)                      0.02      0.12       1.25 f
+  U70/Y (NOR2X0_RVT)                       0.01      0.05       1.30 r
+  n71 (net)                      1                   0.00       1.30 r
+  U64/A2 (OR2X1_RVT)                       0.01      0.14       1.44 r
+  U64/Y (OR2X1_RVT)                        0.01      0.03       1.47 r
+  n37 (net)                      1                   0.00       1.47 r
+  bd_clk_q_reg[3]/D (DFFARX1_RVT)          0.01      0.11       1.58 r
+  data arrival time                                             1.58
+
+  clock clk (rise edge)                              0.50       0.50
+  clock network delay (ideal)                        0.00       0.50
+  clock uncertainty                                 -0.03       0.47
+  bd_clk_q_reg[3]/CLK (DFFARX1_RVT)                  0.00       0.47 r
+  library setup time                                -0.03       0.45
+  data required time                                            0.45
+  ---------------------------------------------------------------------
+  data required time                                            0.45
+  data arrival time                                            -1.58
+  ---------------------------------------------------------------------
+  slack (VIOLATED)                                             -1.13
+
+
+  Startpoint: bd_prev_q_reg[8]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bd_clk_q_reg[4]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  bd_prev_q_reg[8]/CLK (DFFARX2_RVT)       0.05      0.00       0.00 r
+  bd_prev_q_reg[8]/QN (DFFARX2_RVT)        0.03      0.09       0.09 r
+  n125 (net)                     2                   0.00       0.09 r
+  U73/A2 (XNOR2X1_RVT)                     0.03      0.25       0.33 r
+  U73/Y (XNOR2X1_RVT)                      0.03      0.07       0.41 f
+  n92 (net)                      3                   0.00       0.41 f
+  U74/A2 (XNOR3X2_RVT)                     0.03      0.27       0.68 f
+  U74/Y (XNOR3X2_RVT)                      0.04      0.11       0.79 f
+  n75 (net)                      3                   0.00       0.79 f
+  U101/A (NBUFFX2_RVT)                     0.04      0.15       0.94 f
+  U101/Y (NBUFFX2_RVT)                     0.02      0.04       0.98 f
+  n84 (net)                      3                   0.00       0.98 f
+  U110/A (NBUFFX2_RVT)                     0.02      0.15       1.13 f
+  U110/Y (NBUFFX2_RVT)                     0.01      0.03       1.16 f
+  n85 (net)                      1                   0.00       1.16 f
+  U67/A1 (NOR2X0_RVT)                      0.01      0.12       1.28 f
+  U67/Y (NOR2X0_RVT)                       0.01      0.04       1.32 r
+  n86 (net)                      1                   0.00       1.32 r
+  U111/A3 (AO21X1_RVT)                     0.01      0.11       1.43 r
+  U111/Y (AO21X1_RVT)                      0.02      0.03       1.46 r
+  n101 (net)                     1                   0.00       1.46 r
+  bd_clk_q_reg[4]/D (DFFARX1_RVT)          0.02      0.11       1.57 r
+  data arrival time                                             1.57
+
+  clock clk (rise edge)                              0.50       0.50
+  clock network delay (ideal)                        0.00       0.50
+  clock uncertainty                                 -0.03       0.47
+  bd_clk_q_reg[4]/CLK (DFFARX1_RVT)                  0.00       0.47 r
+  library setup time                                -0.03       0.45
+  data required time                                            0.45
+  ---------------------------------------------------------------------
+  data required time                                            0.45
+  data arrival time                                            -1.57
+  ---------------------------------------------------------------------
+  slack (VIOLATED)                                             -1.13
+
+
+  Startpoint: bd_prev_q_reg[8]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: bd_clk_q_reg[0]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                        Fanout     Trans      Incr       Path
+  ---------------------------------------------------------------------
+  clock clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                        0.00       0.00
+  bd_prev_q_reg[8]/CLK (DFFARX2_RVT)       0.05      0.00       0.00 r
+  bd_prev_q_reg[8]/QN (DFFARX2_RVT)        0.03      0.09       0.09 r
+  n125 (net)                     2                   0.00       0.09 r
+  U73/A2 (XNOR2X1_RVT)                     0.03      0.25       0.33 r
+  U73/Y (XNOR2X1_RVT)                      0.03      0.07       0.41 f
+  n92 (net)                      3                   0.00       0.41 f
+  U74/A2 (XNOR3X2_RVT)                     0.03      0.27       0.68 f
+  U74/Y (XNOR3X2_RVT)                      0.04      0.11       0.79 f
+  n75 (net)                      3                   0.00       0.79 f
+  U75/A (NBUFFX2_RVT)                      0.04      0.15       0.94 f
+  U75/Y (NBUFFX2_RVT)                      0.02      0.03       0.98 f
+  n54 (net)                      1                   0.00       0.98 f
+  U77/A1 (XOR3X2_RVT)                      0.02      0.23       1.20 f
+  U77/Y (XOR3X2_RVT)                       0.03      0.08       1.29 r
+  n68 (net)                      1                   0.00       1.29 r
+  U93/A1 (AO21X1_RVT)                      0.03      0.11       1.40 r
+  U93/Y (AO21X1_RVT)                       0.02      0.04       1.44 r
+  n45 (net)                      1                   0.00       1.44 r
+  bd_clk_q_reg[0]/D (DFFARX1_RVT)          0.02      0.11       1.56 r
+  data arrival time                                             1.56
+
+  clock clk (rise edge)                              0.50       0.50
+  clock network delay (ideal)                        0.00       0.50
+  clock uncertainty                                 -0.03       0.47
+  bd_clk_q_reg[0]/CLK (DFFARX1_RVT)                  0.00       0.47 r
+  library setup time                                -0.03       0.45
+  data required time                                            0.45
+  ---------------------------------------------------------------------
+  data required time                                            0.45
+  data arrival time                                            -1.56
+  ---------------------------------------------------------------------
+  slack (VIOLATED)                                             -1.11
+
+
+1

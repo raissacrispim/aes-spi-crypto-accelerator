@@ -1,0 +1,253 @@
+Warning: Design 'minisoc_top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -group spi_sclk
+        -max_paths 5
+        -transition_time
+        -sort_by slack
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Thu Dec 10 17:43:28 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+  Startpoint: u_spi/tx_cnt_q_reg[2]
+              (falling edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: spi_miso (output port clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_spi        8000                  saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (fall edge)                                       20.00      20.00
+  clock network delay (ideal)                                       0.00      20.00
+  u_spi/tx_cnt_q_reg[2]/CLK (DFFNARX1_RVT)                0.05      0.00      20.00 f
+  u_spi/tx_cnt_q_reg[2]/Q (DFFNARX1_RVT)                  0.04      0.12      20.12 f
+  u_spi/tx_cnt_q[2] (net)                       5                   0.00      20.12 f
+  u_spi/U33/S0 (MUX21X1_RVT)                              0.04      0.03      20.16 f
+  u_spi/U33/Y (MUX21X1_RVT)                               0.02      0.05      20.21 f
+  u_spi/n1070 (net)                             1                   0.00      20.21 f
+  u_spi/U1386/A2 (NAND2X0_RVT)                            0.02      0.01      20.22 f
+  u_spi/U1386/Y (NAND2X0_RVT)                             0.02      0.02      20.24 r
+  u_spi/n1073 (net)                             1                   0.00      20.24 r
+  u_spi/U1389/A1 (NAND3X0_RVT)                            0.02      0.01      20.26 r
+  u_spi/U1389/Y (NAND3X0_RVT)                             0.03      0.03      20.28 f
+  u_spi/n1074 (net)                             1                   0.00      20.28 f
+  u_spi/U1390/A4 (AO22X1_RVT)                             0.03      0.01      20.30 f
+  u_spi/U1390/Y (AO22X1_RVT)                              0.02      0.04      20.33 f
+  u_spi/n1077 (net)                             2                   0.00      20.33 f
+  u_spi/U1392/A1 (OA221X1_RVT)                            0.02      0.01      20.35 f
+  u_spi/U1392/Y (OA221X1_RVT)                             0.02      0.06      20.40 f
+  u_spi/n1092 (net)                             1                   0.00      20.40 f
+  u_spi/U1405/A4 (AO221X1_RVT)                            0.02      0.01      20.41 f
+  u_spi/U1405/Y (AO221X1_RVT)                             0.02      0.05      20.46 f
+  u_spi/n1094 (net)                             1                   0.00      20.46 f
+  u_spi/U1406/A4 (AO22X1_RVT)                             0.02      0.01      20.48 f
+  u_spi/U1406/Y (AO22X1_RVT)                              0.01      0.03      20.50 f
+  u_spi/spi_miso (net)                          1                   0.00      20.50 f
+  u_spi/spi_miso (minisoc_spi)                                      0.00      20.50 f
+  spi_miso (net)                                                    0.00      20.50 f
+  spi_miso (out)                                          0.01      0.00      20.50 f
+  data arrival time                                                           20.50
+
+  clock spi_sclk (fall edge)                                       60.00      60.00
+  clock network delay (ideal)                                       0.00      60.00
+  clock uncertainty                                                -2.00      58.00
+  output external delay                                           -12.00      46.00
+  data required time                                                          46.00
+  ------------------------------------------------------------------------------------
+  data required time                                                          46.00
+  data arrival time                                                          -20.50
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 25.50
+
+
+  Startpoint: spi_mosi (input port clocked by spi_sclk)
+  Endpoint: u_spi/frame_q_reg[0]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_spi        8000                  saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                             12.00      12.00 r
+  spi_mosi (in)                                           0.01      0.00      12.00 r
+  spi_mosi (net)                                2                   0.00      12.00 r
+  u_spi/spi_mosi (minisoc_spi)                                      0.00      12.00 r
+  u_spi/spi_mosi (net)                                              0.00      12.00 r
+  u_spi/U1459/A2 (AO22X1_RVT)                             0.01      0.12      12.13 r
+  u_spi/U1459/Y (AO22X1_RVT)                              0.02      0.04      12.17 r
+  u_spi/n390 (net)                              1                   0.00      12.17 r
+  u_spi/frame_q_reg[0]/D (DFFARX1_RVT)                    0.02      0.01      12.18 r
+  data arrival time                                                           12.18
+
+  clock spi_sclk (rise edge)                                       40.00      40.00
+  clock network delay (ideal)                                       0.00      40.00
+  clock uncertainty                                                -2.00      38.00
+  u_spi/frame_q_reg[0]/CLK (DFFARX1_RVT)                            0.00      38.00 r
+  library setup time                                               -0.03      37.97
+  data required time                                                          37.97
+  ------------------------------------------------------------------------------------
+  data required time                                                          37.97
+  data arrival time                                                          -12.18
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 25.79
+
+
+  Startpoint: spi_mosi (input port clocked by spi_sclk)
+  Endpoint: u_spi/shift_q_reg[0]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  input external delay                                             12.00      12.00 r
+  spi_mosi (in)                                           0.01      0.00      12.00 r
+  spi_mosi (net)                                2                   0.00      12.00 r
+  u_spi/spi_mosi (minisoc_spi)                                      0.00      12.00 r
+  u_spi/spi_mosi (net)                                              0.00      12.00 r
+  u_spi/shift_q_reg[0]/D (DFFARX1_RVT)                    0.01      0.13      12.14 r
+  data arrival time                                                           12.14
+
+  clock spi_sclk (rise edge)                                       40.00      40.00
+  clock network delay (ideal)                                       0.00      40.00
+  clock uncertainty                                                -2.00      38.00
+  u_spi/shift_q_reg[0]/CLK (DFFARX1_RVT)                            0.00      38.00 r
+  library setup time                                               -0.03      37.97
+  data required time                                                          37.97
+  ------------------------------------------------------------------------------------
+  data required time                                                          37.97
+  data arrival time                                                          -12.14
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 25.84
+
+
+  Startpoint: u_spi/rx_cnt_q_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_spi/frame_q_reg[34]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_spi        8000                  saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_spi/rx_cnt_q_reg[2]/CLK (DFFARX1_RVT)                 0.05      0.00       0.00 r
+  u_spi/rx_cnt_q_reg[2]/Q (DFFARX1_RVT)                   0.03      0.11       0.11 r
+  u_spi/rx_cnt_q[2] (net)                       4                   0.00       0.11 r
+  u_spi/U43/A3 (NAND3X0_RVT)                              0.03      0.02       0.13 r
+  u_spi/U43/Y (NAND3X0_RVT)                               0.05      0.04       0.17 f
+  u_spi/n1108 (net)                             3                   0.00       0.17 f
+  u_spi/U44/A (INVX0_RVT)                                 0.05      0.02       0.19 f
+  u_spi/U44/Y (INVX0_RVT)                                 0.04      0.03       0.22 r
+  u_spi/n1107 (net)                             4                   0.00       0.22 r
+  u_spi/U45/A2 (AND4X1_RVT)                               0.04      0.01       0.23 r
+  u_spi/U45/Y (AND4X1_RVT)                                0.05      0.08       0.31 r
+  u_spi/n1110 (net)                             8                   0.00       0.31 r
+  u_spi/U1288/A (INVX2_RVT)                               0.05      0.05       0.37 r
+  u_spi/U1288/Y (INVX2_RVT)                               0.06      0.05       0.41 f
+  u_spi/n1109 (net)                            19                   0.00       0.41 f
+  u_spi/U1289/S0 (MUX21X1_RVT)                            0.06      0.08       0.49 f
+  u_spi/U1289/Y (MUX21X1_RVT)                             0.02      0.06       0.55 f
+  u_spi/n423 (net)                              1                   0.00       0.55 f
+  u_spi/frame_q_reg[34]/D (DFFARX1_RVT)                   0.02      0.01       0.57 f
+  data arrival time                                                            0.57
+
+  clock spi_sclk (rise edge)                                       40.00      40.00
+  clock network delay (ideal)                                       0.00      40.00
+  clock uncertainty                                                -2.00      38.00
+  u_spi/frame_q_reg[34]/CLK (DFFARX1_RVT)                           0.00      38.00 r
+  library setup time                                               -0.02      37.98
+  data required time                                                          37.98
+  ------------------------------------------------------------------------------------
+  data required time                                                          37.98
+  data arrival time                                                           -0.57
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 37.41
+
+
+  Startpoint: u_spi/rx_cnt_q_reg[2]
+              (rising edge-triggered flip-flop clocked by spi_sclk)
+  Endpoint: u_spi/frame_q_reg[33]
+            (rising edge-triggered flip-flop clocked by spi_sclk)
+  Path Group: spi_sclk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  minisoc_top        140000                saed32rvt_tt1p05v25c
+  minisoc_spi        8000                  saed32rvt_tt1p05v25c
+
+  Point                                       Fanout     Trans      Incr       Path
+  ------------------------------------------------------------------------------------
+  clock spi_sclk (rise edge)                                        0.00       0.00
+  clock network delay (ideal)                                       0.00       0.00
+  u_spi/rx_cnt_q_reg[2]/CLK (DFFARX1_RVT)                 0.05      0.00       0.00 r
+  u_spi/rx_cnt_q_reg[2]/Q (DFFARX1_RVT)                   0.03      0.11       0.11 r
+  u_spi/rx_cnt_q[2] (net)                       4                   0.00       0.11 r
+  u_spi/U43/A3 (NAND3X0_RVT)                              0.03      0.02       0.13 r
+  u_spi/U43/Y (NAND3X0_RVT)                               0.05      0.04       0.17 f
+  u_spi/n1108 (net)                             3                   0.00       0.17 f
+  u_spi/U44/A (INVX0_RVT)                                 0.05      0.02       0.19 f
+  u_spi/U44/Y (INVX0_RVT)                                 0.04      0.03       0.22 r
+  u_spi/n1107 (net)                             4                   0.00       0.22 r
+  u_spi/U45/A2 (AND4X1_RVT)                               0.04      0.01       0.23 r
+  u_spi/U45/Y (AND4X1_RVT)                                0.05      0.08       0.31 r
+  u_spi/n1110 (net)                             8                   0.00       0.31 r
+  u_spi/U1288/A (INVX2_RVT)                               0.05      0.05       0.37 r
+  u_spi/U1288/Y (INVX2_RVT)                               0.06      0.05       0.41 f
+  u_spi/n1109 (net)                            19                   0.00       0.41 f
+  u_spi/U1290/S0 (MUX21X1_RVT)                            0.06      0.08       0.49 f
+  u_spi/U1290/Y (MUX21X1_RVT)                             0.02      0.06       0.55 f
+  u_spi/n422 (net)                              1                   0.00       0.55 f
+  u_spi/frame_q_reg[33]/D (DFFARX1_RVT)                   0.02      0.01       0.57 f
+  data arrival time                                                            0.57
+
+  clock spi_sclk (rise edge)                                       40.00      40.00
+  clock network delay (ideal)                                       0.00      40.00
+  clock uncertainty                                                -2.00      38.00
+  u_spi/frame_q_reg[33]/CLK (DFFARX1_RVT)                           0.00      38.00 r
+  library setup time                                               -0.02      37.98
+  data required time                                                          37.98
+  ------------------------------------------------------------------------------------
+  data required time                                                          37.98
+  data arrival time                                                           -0.57
+  ------------------------------------------------------------------------------------
+  slack (MET)                                                                 37.41
+
+
+1

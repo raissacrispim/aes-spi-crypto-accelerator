@@ -1,0 +1,2162 @@
+Warning: Design 'minisoc_top' has '2' unresolved references. For more detailed information, use the "link" command. (UID-341)
+ 
+****************************************
+Report : reference
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Thu Dec 10 17:45:29 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+DFFARX1_RVT        saed32rvt_tt1p05v25c
+                                  7.116032      62    441.193992  n
+DFFASX1_RVT        saed32rvt_tt1p05v25c
+                                  7.116032       2     14.232064  n
+HADDX1_RVT         saed32rvt_tt1p05v25c
+                                  3.303872      10     33.038721  r
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720       6      7.624320  
+INVX1_RVT          saed32rvt_tt1p05v25c
+                                  1.270720       1      1.270720  
+INVX2_RVT          saed32rvt_tt1p05v25c
+                                  1.524864       4      6.099456  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864       2      3.049728  
+NBUFFX2_RVT        saed32rvt_tt1p05v25c
+                                  2.033152       7     14.232065  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+NOR2X4_RVT         saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+OAI21X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       2      6.099456  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR2X2_RVT          saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+XNOR2X1_RVT        saed32rvt_tt1p05v25c
+                                  4.320448       4     17.281792  
+XNOR3X2_RVT        saed32rvt_tt1p05v25c
+                                  6.353600       1      6.353600  
+XOR2X1_RVT         saed32rvt_tt1p05v25c
+                                  4.320448      14     60.486271  
+XOR3X1_RVT         saed32rvt_tt1p05v25c
+                                  7.116032       1      7.116032  
+XOR3X2_RVT         saed32rvt_tt1p05v25c
+                                  7.370176       1      7.370176  
+minisoc_aes_top               63806.155703       1  63806.155703  h, n
+minisoc_memory                    0.000000       1      0.000000  b
+minisoc_pll_mock                  0.000000       1      0.000000  b
+minisoc_spi                    7099.258573       1   7099.258573  h, n
+-----------------------------------------------------------------------------
+Total 26 references                                 71588.045068
+
+****************************************
+Design: minisoc_aes_top 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      33     67.094019  
+AND2X2_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      17     38.884033  
+AND3X2_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      36     91.491840  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440     824   2094.146568  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728     335   1021.658852  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728     132    402.564085  
+DFFARX1_RVT        saed32rvt_tt1p05v25c
+                                  7.116032     745   5301.443932  n
+DFFARX2_RVT        saed32rvt_tt1p05v25c
+                                  7.624320       1      7.624320  n
+HADDX1_RVT         saed32rvt_tt1p05v25c
+                                  3.303872      13     42.950337  r
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720     256    325.304321  
+INVX1_RVT          saed32rvt_tt1p05v25c
+                                  1.270720       1      1.270720  
+INVX4_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       2      4.066304  
+MUX21X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168      32    178.917374  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864     348    530.652658  
+NAND2X2_RVT        saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008     294    523.028361  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      39     79.292932  
+NBUFFX2_RVT        saed32rvt_tt1p05v25c
+                                  2.033152     138    280.574990  
+NBUFFX4_RVT        saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+NBUFFX8_RVT        saed32rvt_tt1p05v25c
+                                  3.812160       4     15.248640  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      18     45.745920  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       8     22.364672  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728      12     36.596735  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      30     76.243200  
+OA21X2_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440     130    330.387201  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       4     12.198912  
+OA221X2_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+OA222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       6     19.823233  
+OAI21X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+OAI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       4     12.198912  
+OAI221X1_RVT       saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152      23     46.762498  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       2      7.116032  
+minisoc_aes_dp                29786.947806       1  29786.947806  h, n
+minisoc_aes_key_exp           22336.208133       1  22336.208133  h, n
+-----------------------------------------------------------------------------
+Total 42 references                                 63806.155703
+
+****************************************
+Design: minisoc_aes_dp 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152       3      6.099456  
+AND2X4_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       2      5.591168  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       1      2.287296  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440     258    655.691523  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872     130    429.503374  
+DFFARX1_RVT        saed32rvt_tt1p05v25c
+                                  7.116032     105    747.183373  n
+DFFARX2_RVT        saed32rvt_tt1p05v25c
+                                  7.624320      30    228.729601  n
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      46     58.453120  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864       7     10.674048  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008       6     10.674048  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152       1      2.033152  
+NBUFFX2_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      42     85.392388  
+NBUFFX4_RVT        saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152     129    262.276621  
+minisoc_aes_add_round_key       424.166350       1    424.166350  h
+minisoc_aes_inv_mix_columns    2088.809524       1   2088.809524  h
+minisoc_aes_inv_shift_rows        0.000000       1      0.000000  h
+minisoc_aes_inv_sub_bytes     11758.480575       1  11758.480575  h
+minisoc_aes_mix_columns        1194.476784       1   1194.476784  h
+minisoc_aes_shift_rows            0.000000       1      0.000000  h
+minisoc_aes_sub_bytes         11797.110461       1  11797.110461  h
+-----------------------------------------------------------------------------
+Total 25 references                                 29786.947806
+
+****************************************
+Design: minisoc_aes_add_round_key 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+HADDX1_RVT         saed32rvt_tt1p05v25c
+                                  3.303872     127    419.591758  r
+XOR2X2_RVT         saed32rvt_tt1p05v25c
+                                  4.574592       1      4.574592  
+-----------------------------------------------------------------------------
+Total 2 references                                    424.166350
+
+****************************************
+Design: minisoc_aes_inv_mix_columns 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440     151    383.757442  
+FADDX1_RVT         saed32rvt_tt1p05v25c
+                                  4.828736     177    854.686242  r
+HADDX1_RVT         saed32rvt_tt1p05v25c
+                                  3.303872     105    346.906571  r
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720     146    185.525121  
+XOR2X1_RVT         saed32rvt_tt1p05v25c
+                                  4.320448       5     21.602240  
+XOR2X2_RVT         saed32rvt_tt1p05v25c
+                                  4.574592       1      4.574592  
+XOR3X1_RVT         saed32rvt_tt1p05v25c
+                                  7.116032      41    291.757317  
+-----------------------------------------------------------------------------
+Total 7 references                                   2088.809524
+
+****************************************
+Design: minisoc_aes_inv_shift_rows 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+Total 0 references                                      0.000000
+
+****************************************
+Design: minisoc_aes_inv_sub_bytes 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+minisoc_aes_inv_sbox_0          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_1          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_2          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_3          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_4          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_5          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_6          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_7          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_8          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_9          734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_10         734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_11         733.713736       1    733.713736  h
+minisoc_aes_inv_sbox_12         734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_13         734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_14         734.984456       1    734.984456  h
+minisoc_aes_inv_sbox_15         734.984456       1    734.984456  h
+-----------------------------------------------------------------------------
+Total 16 references                                 11758.480575
+
+****************************************
+Design: minisoc_aes_inv_sbox_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_2 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_3 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_4 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_5 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_6 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_7 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_8 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_9 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_10 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_11 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      41     52.099520  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   733.713736
+
+****************************************
+Design: minisoc_aes_inv_sbox_12 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_13 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_14 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_inv_sbox_15 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      45     91.491845  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      55    139.779201  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       7     17.790080  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      10     30.497279  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI222X1_RVT       saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      42     53.370240  
+MUX41X1_RVT        saed32rvt_tt1p05v25c
+                                  5.591168       1      5.591168  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      86    131.138300  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      29     51.591233  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      59    119.955974  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       9     27.447551  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       6     15.248640  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+-----------------------------------------------------------------------------
+Total 20 references                                   734.984456
+
+****************************************
+Design: minisoc_aes_mix_columns 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      33     83.867520  
+AO22X2_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       3      8.386752  
+FADDX1_RVT         saed32rvt_tt1p05v25c
+                                  4.828736     152    733.967846  r
+HADDX1_RVT         saed32rvt_tt1p05v25c
+                                  3.303872      90    297.348490  r
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      49     62.265280  
+XOR2X1_RVT         saed32rvt_tt1p05v25c
+                                  4.320448       2      8.640896  
+-----------------------------------------------------------------------------
+Total 6 references                                   1194.476784
+
+****************************************
+Design: minisoc_aes_shift_rows 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+-----------------------------------------------------------------------------
+Total 0 references                                      0.000000
+
+****************************************
+Design: minisoc_aes_sub_bytes 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+minisoc_aes_sbox_0              737.525896       1    737.525896  h
+minisoc_aes_sbox_1              737.271752       1    737.271752  h
+minisoc_aes_sbox_2              737.525896       1    737.525896  h
+minisoc_aes_sbox_3              737.525896       1    737.525896  h
+minisoc_aes_sbox_4              737.271752       1    737.271752  h
+minisoc_aes_sbox_5              737.525896       1    737.525896  h
+minisoc_aes_sbox_6              737.525896       1    737.525896  h
+minisoc_aes_sbox_7              737.271752       1    737.271752  h
+minisoc_aes_sbox_8              737.525896       1    737.525896  h
+minisoc_aes_sbox_9              737.271752       1    737.271752  h
+minisoc_aes_sbox_10             737.525896       1    737.525896  h
+minisoc_aes_sbox_11             736.255176       1    736.255176  h
+minisoc_aes_sbox_12             737.271752       1    737.271752  h
+minisoc_aes_sbox_13             737.271752       1    737.271752  h
+minisoc_aes_sbox_14             737.271752       1    737.271752  h
+minisoc_aes_sbox_15             737.271752       1    737.271752  h
+-----------------------------------------------------------------------------
+Total 16 references                                 11797.110461
+
+****************************************
+Design: minisoc_aes_sbox_0 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.525896
+
+****************************************
+Design: minisoc_aes_sbox_1 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_sbox_2 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.525896
+
+****************************************
+Design: minisoc_aes_sbox_3 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.525896
+
+****************************************
+Design: minisoc_aes_sbox_4 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_sbox_5 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.525896
+
+****************************************
+Design: minisoc_aes_sbox_6 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.525896
+
+****************************************
+Design: minisoc_aes_sbox_7 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_sbox_8 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.525896
+
+****************************************
+Design: minisoc_aes_sbox_9 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_sbox_10 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.525896
+
+****************************************
+Design: minisoc_aes_sbox_11 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      37     47.016640  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   736.255176
+
+****************************************
+Design: minisoc_aes_sbox_12 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_sbox_13 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_sbox_14 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_sbox_15 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      38     48.287360  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      31     55.149249  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      61    124.022278  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   737.271752
+
+****************************************
+Design: minisoc_aes_key_exp 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      11     27.955840  
+AND4X4_RVT         saed32rvt_tt1p05v25c
+                                  4.320448       7     30.243135  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440     132    335.470081  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440    2054   5220.117781  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AOI22X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728     256    780.730347  
+DFFARX1_RVT        saed32rvt_tt1p05v25c
+                                  7.116032    1550  11029.849792  n
+DFFARX2_RVT        saed32rvt_tt1p05v25c
+                                  7.624320       1      7.624320  n
+FADDX1_RVT         saed32rvt_tt1p05v25c
+                                  4.828736       8     38.629887  r
+HADDX1_RVT         saed32rvt_tt1p05v25c
+                                  3.303872     120    396.464653  r
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720     168    213.480961  
+INVX2_RVT          saed32rvt_tt1p05v25c
+                                  1.524864       2      3.049728  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864     137    208.906362  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008     130    231.271044  
+NBUFFX2_RVT        saed32rvt_tt1p05v25c
+                                  2.033152     187    380.199443  
+NBUFFX4_RVT        saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NBUFFX8_RVT        saed32rvt_tt1p05v25c
+                                  3.812160       1      3.812160  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       4     12.198912  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       1      2.033152  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016     128    455.426056  
+minisoc_aes_sbox_16             733.713736       1    733.713736  h
+minisoc_aes_sbox_17             733.713736       1    733.713736  h
+minisoc_aes_sbox_18             733.713736       1    733.713736  h
+minisoc_aes_sbox_19             733.713736       1    733.713736  h
+-----------------------------------------------------------------------------
+Total 28 references                                 22336.208133
+
+****************************************
+Design: minisoc_aes_sbox_16 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      35     44.475200  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   733.713736
+
+****************************************
+Design: minisoc_aes_sbox_17 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      35     44.475200  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   733.713736
+
+****************************************
+Design: minisoc_aes_sbox_18 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      35     44.475200  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   733.713736
+
+****************************************
+Design: minisoc_aes_sbox_19 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152      36     73.193476  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      49    124.530560  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       8     20.331520  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      16     48.795647  
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      35     44.475200  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      85    129.613436  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      30     53.370241  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      62    126.055430  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       1      2.795584  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728       7     21.348095  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       4     10.165760  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       3      9.149184  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       9     18.298369  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+-----------------------------------------------------------------------------
+Total 19 references                                   733.713736
+
+****************************************
+Design: minisoc_spi 
+****************************************
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_RVT         saed32rvt_tt1p05v25c
+                                  2.033152       4      8.132608  
+AND3X1_RVT         saed32rvt_tt1p05v25c
+                                  2.287296       2      4.574592  
+AND4X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       1      2.541440  
+AO21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440     342    869.172483  
+AO22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      80    203.315201  
+AO221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       1      3.049728  
+AO222X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       4     13.215488  
+DFFARX1_RVT        saed32rvt_tt1p05v25c
+                                  7.116032     480   3415.695419  n
+DFFARX2_RVT        saed32rvt_tt1p05v25c
+                                  7.624320       1      7.624320  n
+DFFNARX1_RVT       saed32rvt_tt1p05v25c
+                                  7.116032       6     42.696193  n
+HADDX1_RVT         saed32rvt_tt1p05v25c
+                                  3.303872       1      3.303872  r
+INVX0_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      20     25.414400  
+INVX1_RVT          saed32rvt_tt1p05v25c
+                                  1.270720      11     13.977920  
+INVX2_RVT          saed32rvt_tt1p05v25c
+                                  1.524864      49     74.718334  
+INVX4_RVT          saed32rvt_tt1p05v25c
+                                  2.033152       5     10.165761  
+MUX21X1_RVT        saed32rvt_tt1p05v25c
+                                  3.303872       9     29.734849  
+NAND2X0_RVT        saed32rvt_tt1p05v25c
+                                  1.524864      12     18.298368  
+NAND3X0_RVT        saed32rvt_tt1p05v25c
+                                  1.779008      35     62.265281  
+NAND4X0_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      13     26.430977  
+NBUFFX2_RVT        saed32rvt_tt1p05v25c
+                                  2.033152      20     40.663042  
+NBUFFX4_RVT        saed32rvt_tt1p05v25c
+                                  2.541440      12     30.497280  
+NBUFFX32_RVT       saed32rvt_tt1p05v25c
+                                 10.674048       4     42.696194  
+NOR2X0_RVT         saed32rvt_tt1p05v25c
+                                  2.541440     628   1596.024326  
+NOR2X2_RVT         saed32rvt_tt1p05v25c
+                                  2.795584       7     19.569088  
+NOR3X0_RVT         saed32rvt_tt1p05v25c
+                                  2.795584      27     75.480767  
+NOR4X1_RVT         saed32rvt_tt1p05v25c
+                                  3.049728      54    164.685308  
+OA21X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OA22X1_RVT         saed32rvt_tt1p05v25c
+                                  2.541440      28     71.160320  
+OA221X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728       6     18.298368  
+OAI21X1_RVT        saed32rvt_tt1p05v25c
+                                  3.049728      11     33.547007  
+OR2X1_RVT          saed32rvt_tt1p05v25c
+                                  2.033152      55    111.823366  
+OR2X2_RVT          saed32rvt_tt1p05v25c
+                                  2.287296      11     25.160257  
+OR3X1_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       5     12.707200  
+OR3X2_RVT          saed32rvt_tt1p05v25c
+                                  2.541440       2      5.082880  
+OR4X1_RVT          saed32rvt_tt1p05v25c
+                                  3.558016       1      3.558016  
+XNOR2X2_RVT        saed32rvt_tt1p05v25c
+                                  4.574592       1      4.574592  
+XOR2X1_RVT         saed32rvt_tt1p05v25c
+                                  4.320448       1      4.320448  
+-----------------------------------------------------------------------------
+Total 37 references                                  7099.258573
+1

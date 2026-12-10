@@ -1,0 +1,116 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Thu Dec 10 17:43:29 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32rvt_tt1p05v25c (File: /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db)
+
+
+Operating Conditions: tt1p05v25c   Library: saed32rvt_tt1p05v25c
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+minisoc_top            140000            saed32rvt_tt1p05v25c
+minisoc_spi            8000              saed32rvt_tt1p05v25c
+minisoc_aes_top        70000             saed32rvt_tt1p05v25c
+minisoc_aes_key_exp    35000             saed32rvt_tt1p05v25c
+minisoc_aes_dp         35000             saed32rvt_tt1p05v25c
+minisoc_aes_sbox_19    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sub_bytes  16000             saed32rvt_tt1p05v25c
+minisoc_aes_shift_rows ForQA             saed32rvt_tt1p05v25c
+minisoc_aes_mix_columns
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_shift_rows
+                       ForQA             saed32rvt_tt1p05v25c
+minisoc_aes_inv_sub_bytes
+                       16000             saed32rvt_tt1p05v25c
+minisoc_aes_add_round_key
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_mix_columns
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_15
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_0 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_1 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_2 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_3 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_4 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_5 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_6 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_7 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_8 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_9 8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_10
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_11
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_12
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_13
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_inv_sbox_14
+                       8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_0     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_1     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_2     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_3     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_4     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_5     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_6     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_7     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_8     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_9     8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_10    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_11    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_12    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_13    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_14    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_15    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_16    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_17    8000              saed32rvt_tt1p05v25c
+minisoc_aes_sbox_18    8000              saed32rvt_tt1p05v25c
+
+
+Global Operating Voltage = 1.05 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =  15.1388 mW   (91%)
+  Net Switching Power  =   1.4646 mW    (9%)
+                         ---------
+Total Dynamic Power    =  16.6035 mW  (100%)
+
+Cell Leakage Power     =   6.2736 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network  1.5052e+04        1.3921e+03        5.4719e+07        1.6498e+04  (  72.12%)  i
+register          22.6055            2.7441        2.4507e+09        2.4760e+03  (  10.82%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational     64.0828           69.8433        3.7682e+09        3.9021e+03  (  17.06%)
+--------------------------------------------------------------------------------------------------
+Total          1.5138e+04 uW     1.4646e+03 uW     6.2736e+09 pW     2.2876e+04 uW
+1

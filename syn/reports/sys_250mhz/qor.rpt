@@ -1,0 +1,119 @@
+Information: Building the design 'minisoc_pll_mock'. (HDL-193)
+Warning: Cannot find the design 'minisoc_pll_mock' in the library 'WORK'. (LBR-1)
+Information: Building the design 'minisoc_memory'. (HDL-193)
+Warning: Cannot find the design 'minisoc_memory' in the library 'WORK'. (LBR-1)
+Warning: Unable to resolve reference 'minisoc_pll_mock' in 'minisoc_top'. (LINK-5)
+Warning: Unable to resolve reference 'minisoc_memory' in 'minisoc_top'. (LINK-5)
+Information: Search path: '. /Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm . /Tools/synopsys/syn/X-2025.06-SP2/libraries/syn /Tools/synopsys/syn/X-2025.06-SP2/dw/syn_ver /Tools/synopsys/syn/X-2025.06-SP2/dw/sim_ver'. (LINK-1801)
+Information: List of linked libraries: '/Tools/PDK/SAED32/EDK_Digital/lib/stdcell_rvt/db_nldm/saed32rvt_tt1p05v25c.db * /Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/gtech.db /Tools/synopsys/syn/X-2025.06-SP2/libraries/syn/standard.sldb'. (LINK-1802)
+Information: Updating design information... (UID-85)
+Warning: Design 'minisoc_top' contains 1 high-fanout nets. A fanout number of 1000 will be used for delay calculations involving these nets. (TIM-134)
+ 
+****************************************
+Report : qor
+Design : minisoc_top
+Version: X-2025.06-SP2
+Date   : Thu Dec 10 17:45:29 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:               5.00
+  Critical Path Length:          1.55
+  Critical Path Slack:          -1.10
+  Critical Path Clk Period:      0.50
+  Total Negative Slack:        -96.59
+  No. of Violating Paths:      403.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'spi_sclk'
+  -----------------------------------
+  Levels of Logic:               7.00
+  Critical Path Length:          0.50
+  Critical Path Slack:          25.50
+  Critical Path Clk Period:     40.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+  Timing Path Group 'sys_clk'
+  -----------------------------------
+  Levels of Logic:              22.00
+  Critical Path Length:          3.75
+  Critical Path Slack:           0.02
+  Critical Path Clk Period:      4.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:          0.00
+  Total Hold Violation:          0.00
+  No. of Hold Violations:        0.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:         47
+  Hierarchical Port Count:       3982
+  Leaf Cell Count:              25631
+  Buf/Inv Cell Count:            2609
+  Buf Cell Count:                 425
+  Inv Cell Count:                2184
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     22648
+  Sequential Cell Count:         2983
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    50344.147743
+  Noncombinational Area: 21243.897326
+  Buf/Inv Area:           3713.298036
+  Total Buffer Area:           918.73
+  Total Inverter Area:        2794.57
+  Macro/Black Box Area:      0.000000
+  Net Area:              28253.952007
+  -----------------------------------
+  Cell Area:             71588.045068
+  Design Area:           99841.997076
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         26570
+  Nets With Violations:             2
+  Max Trans Violations:             1
+  Max Cap Violations:               1
+  -----------------------------------
+
+
+  Hostname: srv-microeletronica3
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    7.75
+  Logic Optimization:                  6.86
+  Mapping Optimization:               23.72
+  -----------------------------------------
+  Overall Compile Time:              104.56
+  Overall Compile Wall Clock Time:   106.32
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 1.10  TNS: 96.59  Number of Violating Paths: 403
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+  --------------------------------------------------------------------
+
+
+1
