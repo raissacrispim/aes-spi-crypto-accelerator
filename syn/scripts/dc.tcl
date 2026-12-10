@@ -74,6 +74,7 @@ report_clock -attributes                     > $RPT/clocks.rpt
 report_constraint -all_violators             > $RPT/constraint.rpt
 report_reference -hierarchy                  > $RPT/reference.rpt
 report_net_fanout -high_fanout               > $RPT/fanout.rpt
+report_design                                > $RPT/design.rpt
 
 # Timing: pior caminho de setup por grupo de clock, e hold
 foreach g {clk sys_clk spi_sclk} {
@@ -83,7 +84,16 @@ foreach g {clk sys_clk spi_sclk} {
 report_timing -delay_type min -max_paths 10 > $RPT/timing_hold.rpt
 
 # Potencia: atividade padrao do DC (sem SAIF): probabilidade estatica 0,5 e
-# taxa de transicao 0,1 por ciclo nas entradas e saidas de caixas-pretas
+# taxa de transicao 0,1 nas entradas e saidas de caixas-pretas.
+# power_wlm.rpt: como o DC estima, com a capacitancia de fio das redes de
+# clock extrapolada pelo modelo de carga de fio (~1 nF no sys_clk, 2452
+# destinos), o que da ~99 % da potencia e nao representa a arvore real.
+report_power                                 > $RPT/power_wlm.rpt
+# power.rpt: redes de clock so com a carga de pinos; a arvore de clock
+# (buffers e fios) so existe apos o CTS.
+foreach_in_collection c [all_clocks] {
+    set_load 0 [get_nets -of_objects [get_attribute $c sources]]
+}
 report_power                                 > $RPT/power.rpt
 report_power -hierarchy -levels 2            > $RPT/power_hier.rpt
 
