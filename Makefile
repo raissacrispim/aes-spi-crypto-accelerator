@@ -81,7 +81,7 @@ $(SIM_TARGETS): sim-%: check-env
 cdc: check-env
 	@echo "=== SpyGlass CDC: minisoc_top ==="
 	@mkdir -p $(BUILD)/cdc $(LOG_DIR)
-	@printf 'read_file -type sourcelist $(RTL_F)\nset_option enableSV yes\nset_option top minisoc_top\nset_option mthresh 65536\nset_option sgdc scripts/cdc/minisoc_top.sgdc\n' > $(BUILD)/cdc/minisoc_top.prj
+	@printf 'read_file -type sourcelist $(RTL_F)\nset_option enableSV yes\nset_option top minisoc_top\nset_option mthresh 65536\nread_file -type sgdc scripts/cdc/minisoc_top.sgdc\n' > $(BUILD)/cdc/minisoc_top.prj
 	$(SPYGLASS) -batch -project $(BUILD)/cdc/minisoc_top.prj -goals "cdc/cdc_setup_check,cdc/cdc_verify_struct" | tee $(LOG_DIR)/cdc_minisoc_top.log
 
 test: lint sim
