@@ -33,12 +33,13 @@ aes-spi-crypto-accelerator/
 │   ├── minisoc_aes/       # AES: transformações, datapath, expansão de chave, engine
 │   ├── minisoc_mem/       # memória compartilhada 1024 x 32
 │   ├── minisoc_pll/       # PLL mock (modelo de integração)
-│   └── minisoc_spi/       # front-end SPI e banco de registradores
+│   ├── minisoc_spi/       # front-end SPI e banco de registradores
+│   └── minisoc_top.sv     # topo: integração, reset e travessias de clock
 ├── tb/                    # testbenches e modelo de referência
 ├── formal/                # scripts e relatórios do Formality
 ├── syn/                   # SDC, scripts e relatórios de síntese
 ├── upf/                   # arquivos UPF e relatórios
-├── scripts/               # automação do fluxo (rtl.f)
+├── scripts/               # automação do fluxo (rtl.f, restrições de CDC)
 ├── Makefile
 └── README.md
 ```
@@ -99,6 +100,7 @@ make lint                              # somente lint
 make sim                               # somente simulação
 make lint-minisoc_aes_sub_bytes        # lint de um módulo
 make sim-minisoc_aes_sbox_tb           # um testbench
+make cdc                               # análise de CDC do minisoc_top
 make clean                             # remove os arquivos gerados
 ```
 
@@ -116,6 +118,7 @@ Os arquivos gerados ficam em `build/` (não versionado). Os logs ficam em
 | `minisoc_aes_dp_tb` | expansão de chave e datapath AES-128: round keys (Apêndices A.1 e C.1), cifra e decifra (Apêndices B e C.1 e 8 vetores de um modelo Python), latência e start durante busy |
 | `minisoc_spi_tb` | front-end SPI e banco de registradores (escrita/leitura de todos os registradores, somente leitura, START write-one-pulse, endereço não mapeado) e PLL mock nos quatro divisores |
 | `minisoc_aes_top_tb` | AES engine com a memória compartilhada: ECB, CBC e CTR, cifra e decifra, com 1, 2 e 256 blocos comparados com um modelo Python; configurações inválidas (ERROR), DONE/BUSY/BLOCKS_DONE e START durante BUSY |
+| `minisoc_top_tb` | MiniSoC completo pelas interfaces de topo: os 14 passos do modelo de programação (BG §9) via SPI e MEMORY DATA, nos quatro divisores do PLL; configuração inválida, START ignorado (sem MEM_SEL_AES ou sem lock) e memória preservada no reset |
 
 ## Resultado esperado
 
@@ -155,7 +158,8 @@ grep -h "PASS\|FAIL" docs/reports/logs/sim_*.log
 | 4 | `w04-dp-v1.0` | expansão de chave + datapath AES-128 (cifra e decifra) |
 | 5 | `w05-spi-v1.0` | SPI front-end + banco de registradores + PLL mock |
 | 6 | `w06-engine-v1.0` | AES engine (ECB, CBC, CTR) + memória compartilhada |
+| 7 | `w07-top-v1.0` (= `rtl-v1.0`) | integração no `minisoc_top`: reset, CDC e teste de ponta a ponta |
 
 ## Status
 
-Semana 6 concluída. Próxima etapa: Semana 7 — integração do top-level e RTL v1.0.
+Semana 7 concluída (RTL v1.0). Próxima etapa: Semana 8 — síntese inicial.

@@ -1,0 +1,13 @@
+# Restricoes de CDC do MiniSoC AES para o SpyGlass (make cdc).
+#
+# Quatro dominios assincronos entre si (microarquitetura, secao 5.1). Os
+# periodos sao os do Block Guide; sys_clk e declarado no pior caso (/1).
+
+current_design minisoc_top
+
+clock -name minisoc_top.clk      -domain d_clk -period 0.5
+clock -name minisoc_top.sys_clk  -domain d_sys -period 0.5
+clock -name minisoc_top.spi_sclk -domain d_spi -period 40
+clock -name minisoc_top.mem_clk  -domain d_mem -period 5
+
+reset -name minisoc_top.rst_n -value 0

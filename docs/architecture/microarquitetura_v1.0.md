@@ -302,16 +302,16 @@ Os quatro clocks são tratados como **assíncronos entre si** (inclusive `clk` e
 |-----------|-------|---------|
 | `spi_sclk` → `clk` | quadro recebido (40 bits) | **sincronização por toggle** (BG §5.3): `frame_tgl` passa por 2 FFs em `clk`; o XOR entre o 2º e o 3º FF gera um pulso de um ciclo; nesse pulso, `frame_q` é lido. `frame_q` está estável porque só muda após mais 40 bordas de `spi_sclk` (≥ 1,6 µs), muito mais do que os 3 ciclos de `clk` da sincronização. |
 | `clk` → `spi_sclk` | `rd_data_q` (32 bits) | **quase-estático**: é escrito no domínio `clk` logo após o quadro de leitura e só é carregado no shift register no início do quadro seguinte, quando já está estável. |
-| `clk` → `sys_clk` | START | **toggle**: o pulso de START inverte `start_tgl`, sincronizado com 2 FFs em `sys_clk` e convertido de volta em pulso. Um pulso de nível não serviria: com `sys_clk` = `clk`/8, um pulso de 1 ciclo de `clk` poderia ser perdido. |
-| `clk` → `sys_clk` | KEY, IV, COUNTER, MODE, DECRYPT, NUM_BLOCKS | **quase-estático**: capturados no estado `CHECK`, depois do START sincronizado; o software não os altera durante a operação (BG §9). |
+| `clk` → `sys_clk` | START | **toggle**: o pulso de START inverte `start_tgl`, sincronizado com 2 FFs em `sys_clk` (mais 1 FF para detectar a mudança) e convertido de volta em pulso. Um pulso de nível não serviria: com `sys_clk` = `clk`/8, um pulso de 1 ciclo de `clk` poderia ser perdido. Após o reset do domínio `sys_clk`, a cadeia parte de 0 e copia o nível atual do toggle; essa diferença não é um START e é descartada nos 3 primeiros ciclos. O toggle só muda com `MEM_SEL_AES = 1` e o PLL travado (START fora dessas condições é ignorado) [Dúvida 12]. |
+| `clk` → `sys_clk` | KEY, IV, COUNTER, MODE, DECRYPT, NUM_BLOCKS | **quase-estático**: capturados no START sincronizado (estado `IDLE`); o software não os altera durante a operação (BG §9), e o START chega ao `sys_clk` pelo menos 2 ciclos depois da última escrita. |
 | `sys_clk` → `clk` | BUSY, DONE, ERROR | sincronizador de 2 FFs (sinais de nível). |
-| `sys_clk` → `clk` | BLOCKS_DONE (9 bits) | contador em **código Gray** no domínio `sys_clk`, sincronizado com 2 FFs e convertido de volta para binário em `clk` (muda no máximo um bit por vez). |
-| `clk` → `sys_clk` | MEM_SEL_AES | sincronizador de 2 FFs para a lógica do engine. |
+| `sys_clk` → `clk` | BLOCKS_DONE (9 bits) | contador em **código Gray** registrado no domínio `sys_clk`, sincronizado com 2 FFs e convertido de volta para binário em `clk` (muda no máximo um bit por vez). Um **filtro de estabilidade** só repassa o valor quando duas amostras seguidas coincidem; isso cobre a volta a 0 no START, que muda vários bits de uma vez. O valor muda no máximo a cada 22 ciclos de `sys_clk`, então o filtro nunca perde uma atualização. |
+| `clk` → memória | MEM_SEL_AES | seleção do mux de ownership; o engine não precisa do sinal, porque o START só é repassado com `MEM_SEL_AES = 1`. |
 | `clk` → `clk` (PLL) | `locked` | gerado no próprio domínio `clk` pelo PLL mock. |
-| `mem_clk` × `sys_clk` | porta da memória | **sem travessia de dados**: o mux de ownership seleciona endereço, dado, write-enable **e clock** de um único lado (BG §7.2). A troca só ocorre com os dois lados ociosos (regra de exclusão mútua); o mux de clock é implementado sem glitch [Dúvida 4]. |
+| `mem_clk` × `sys_clk` | porta da memória | **sem travessia de dados**: o mux de ownership seleciona endereço, dado, write-enable **e clock** de um único lado (BG §7.2). A troca só ocorre com os dois lados ociosos (regra de exclusão mútua, BG §7.2). O mux de clock é simples: um eventual pulso estreito na troca acontece com `wr_en = 0` dos dois lados e só faz uma leitura, sem alterar o conteúdo [Dúvida 4]. Um mux sem glitch exigiria os dois clocks ativos, e o `sys_clk` fica parado com o PLL desligado. |
 
-A análise de CDC com o SpyGlass (Semana 7) deve confirmar que todas as
-travessias acima são reconhecidas como sincronizadas ou justificadas.
+A análise de CDC com o SpyGlass (`make cdc`, restrições em
+`scripts/cdc/minisoc_top.sgdc`) verifica as travessias acima.
 
 ## 6. PLL mock e sequência de reset
 
@@ -348,8 +348,9 @@ sequenceDiagram
 
 - Cada domínio tem seu **sincronizador de reset** (ativação assíncrona,
   liberação síncrona com 2 FFs).
-- O reset do domínio `sys_clk` é `rst_n AND o_locked`: enquanto o PLL não
-  trava, o domínio fica em reset.
+- O reset do domínio `sys_clk` vem de `sys_run_q`, um FF em `clk` que copia
+  `o_locked` (já com o reset de `clk`): enquanto o PLL não trava, o domínio
+  fica em reset. Desligar o PLL coloca o domínio em reset de novo.
 - Depois do lock, o reset é mantido por **N = 4 ciclos de `sys_clk`** (cadeia
   de FFs) antes de ser liberado, garantindo inicialização determinística
   [Dúvida 14].
@@ -392,3 +393,4 @@ Semana 2 e serão confirmadas com o instrutor. Acrescenta-se:
 | 1.1 | 13/11/2026 | Interfaces do `minisoc_aes_dp` e do `minisoc_aes_key_exp` conforme a implementação; latência da expansão corrigida para 11 ciclos |
 | 1.2 | 27/11/2026 | Detalhes do SPI (MISO, bits reservados, VERSION) e do PLL mock (faixa de lock, captura do divisor, liberação sem glitch) conforme a implementação |
 | 1.3 | 27/11/2026 | FSM do `minisoc_aes_top` conforme a implementação (captura no IDLE, RUN em dois estados, desempenho medido); modos não implementados na v1.0 tratados como inválidos; memória com registrador de leitura compartilhado |
+| 1.4 | 10/12/2026 | Integração no `minisoc_top`: descarte do START após o reset do `sys_clk`, filtro de estabilidade do BLOCKS_DONE, START condicionado a `MEM_SEL_AES` e ao lock, reset do `sys_clk` por `sys_run_q`, mux de clock simples da memória |

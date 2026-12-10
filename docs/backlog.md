@@ -68,9 +68,9 @@ Cada entrega é identificada por *tag* e acompanhada de
 
 ## Semana 7 — Integração do top-level e RTL v1.0 (04/12)
 
-- [ ] `minisoc_top` com as interfaces de topo idênticas à §3.
-- [ ] Sequência de reset (§4.2).
-- [ ] Teste de ponta a ponta com os 14 passos da §9.
+- [x] `minisoc_top` com as interfaces de topo idênticas à §3.
+- [x] Sequência de reset (§4.2).
+- [x] Teste de ponta a ponta com os 14 passos da §9.
 - [ ] Análise de CDC: `spi_sclk`×`clk`, `clk`×`sys_clk`, `mem_clk`×`sys_clk`.
 - [ ] Tag `rtl-v1.0` e entrega ao verificador parceiro.
 

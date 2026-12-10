@@ -13,3 +13,4 @@ rtl/minisoc_spi/minisoc_spi.sv
 rtl/minisoc_pll/minisoc_pll_mock.sv
 rtl/minisoc_mem/minisoc_memory.sv
 rtl/minisoc_aes/minisoc_aes_top.sv
+rtl/minisoc_top.sv
