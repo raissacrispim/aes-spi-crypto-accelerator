@@ -4,14 +4,14 @@ set_case_analysis -name minisoc_top.u_spi.mem_sel_aes_q -value 0
 output -name mem_o_data -clock mem_clk
 
 # Com MEM_SEL_AES = 0 o START nao chega ao AES engine (minisoc_top), que fica
-# parado: a configuracao e a leitura da memoria nao sao capturadas por ele.
+# parado: para ele, a configuracao e a leitura da memoria sao estaticas.
 # Esses caminhos sao verificados no modo AES, onde a ferramenta reconhece a
 # configuracao como sincronizada pelo START.
-cdc_false_path -from minisoc_top.u_spi.key_q
-cdc_false_path -from minisoc_top.u_spi.iv_q
-cdc_false_path -from minisoc_top.u_spi.counter_hi_q
-cdc_false_path -from minisoc_top.u_spi.counter_lo_q
-cdc_false_path -from minisoc_top.u_spi.num_blocks_q
-cdc_false_path -from minisoc_top.u_spi.mode_q
-cdc_false_path -from minisoc_top.u_spi.decrypt_q
-cdc_false_path -from minisoc_top.u_mem.rdata_q -to minisoc_top.u_aes.x_q
+quasi_static -name minisoc_top.u_spi.key_q
+quasi_static -name minisoc_top.u_spi.iv_q
+quasi_static -name minisoc_top.u_spi.counter_hi_q
+quasi_static -name minisoc_top.u_spi.counter_lo_q
+quasi_static -name minisoc_top.u_spi.num_blocks_q
+quasi_static -name minisoc_top.u_spi.mode_q
+quasi_static -name minisoc_top.u_spi.decrypt_q
+quasi_static -name minisoc_top.u_mem.rdata_q
