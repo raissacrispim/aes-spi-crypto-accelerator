@@ -1,3 +1,5 @@
-# Modo AES: MEM_SEL_AES = 1, memoria no dominio sys_clk
+# Modo AES: MEM_SEL_AES = 1, memoria no dominio sys_clk.
+# mem_o_data nao e declarada em mem_clk: com o AES como dono, a interface
+# externa nao le a memoria (BG §7.2).
 current_design minisoc_top
 set_case_analysis -name minisoc_top.u_spi.mem_sel_aes_q -value 1
