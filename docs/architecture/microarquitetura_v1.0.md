@@ -310,8 +310,10 @@ Os quatro clocks são tratados como **assíncronos entre si** (inclusive `clk` e
 | `clk` → `clk` (PLL) | `locked` | gerado no próprio domínio `clk` pelo PLL mock. |
 | `mem_clk` × `sys_clk` | porta da memória | **sem travessia de dados**: o mux de ownership seleciona endereço, dado, write-enable **e clock** de um único lado (BG §7.2). A troca só ocorre com os dois lados ociosos (regra de exclusão mútua, BG §7.2). O mux de clock é simples: um eventual pulso estreito na troca acontece com `wr_en = 0` dos dois lados e só faz uma leitura, sem alterar o conteúdo [Dúvida 4]. Um mux sem glitch exigiria os dois clocks ativos, e o `sys_clk` fica parado com o PLL desligado. |
 
-A análise de CDC com o SpyGlass (`make cdc`, restrições em
-`scripts/cdc/minisoc_top.sgdc`) verifica as travessias acima.
+A análise de CDC com o SpyGlass (`make cdc`, restrições em `scripts/cdc/`)
+roda nos dois modos da memória (`MEM_SEL_AES` = 1 e 0) e não encontra
+travessias sem sincronização; os warnings restantes estão justificados no
+relatório da Semana 7.
 
 ## 6. PLL mock e sequência de reset
 

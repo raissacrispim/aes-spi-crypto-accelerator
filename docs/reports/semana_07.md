@@ -98,21 +98,69 @@ o testbench gera uma transição de `spi_cs_n` antes do reset.
 
 ### 2.5 Análise de CDC
 
-Novo alvo `make cdc` (SpyGlass, goals `cdc/cdc_setup_check` e
-`cdc/cdc_verify_struct`), com os quatro clocks declarados como domínios
-assíncronos em `scripts/cdc/minisoc_top.sgdc`.
+Alvo `make cdc` (SpyGlass, goals `cdc/cdc_setup_check` e
+`cdc/cdc_verify_struct`), com as restrições em `scripts/cdc/`:
+
+- **Clocks:** `clk`, `spi_sclk`, `mem_clk` e `sys_clk` em quatro domínios
+  assíncronos; portas de dados no domínio da sua interface (`mem_i_*` em
+  `mem_clk`, `spi_mosi`/`spi_cs_n`/`spi_miso` em `spi_sclk`).
+- **Resets:** `rst_n`, `spi_cs_n` (ativo em 1) e os resets internos
+  sincronizados (`rst_clk_q[1]`, `sys_run_q`, `rst_sys_q[3]`).
+- **Dois modos da memória:** o mux de clock da memória recebe `mem_clk` e
+  `sys_clk`, mas só um é usado por vez. A análise roda duas vezes, com
+  `MEM_SEL_AES` fixado (`set_case_analysis`):
+  - `cdc-aes` (`MEM_SEL_AES = 1`): memória em `sys_clk`; `mem_o_data` não é
+    lida de fora nesse modo (BG §7.2);
+  - `cdc-ext` (`MEM_SEL_AES = 0`): memória em `mem_clk`; o engine fica parado
+    (o START não chega a ele), então a configuração e a leitura da memória são
+    estáticas para ele (`quasi_static`). Esses caminhos são verificados no modo
+    AES, onde o SpyGlass os reconhece como sincronizados pelo START.
+- **Quase-estáticos e Gray:** `rd_data_q` do SPI (escrito antes do quadro em
+  que é deslocado) declarado `quasi_static`; `bd_gray_q` declarado como Gray.
+- **Waiver:** Reset_sync02 no `minisoc_spi` — o reset do lado `spi_sclk` é
+  liberado em sincronia com `clk`. Não há como sincronizá-lo com `spi_sclk`,
+  que só oscila durante uma transação; o reset é liberado com o barramento
+  parado.
+
+**Warnings restantes (justificados):**
+
+| Regra | Onde | Justificativa |
+|-------|------|---------------|
+| Ac_conv02 | `bd_sync1_q` → `bd_clk_q` | BLOCKS_DONE atravessa em Gray (um bit por incremento) e passa pelo filtro de estabilidade, que cobre a volta a 0 no START |
+| Ac_conv04 | `st_sync1_q` (BUSY, DONE, ERROR) | três sinais de nível independentes, cada um com 2 FFs; o software lê o status por SPI, muitos ciclos depois de qualquer mudança |
+| Ac_conv04 | `frame_q` → registradores do SPI | o quadro inteiro está estável quando o toggle sinaliza a chegada; os bits não precisam ser sincronizados um a um |
+| Clock_check07 | `clk` → `sys_clk` | o `sys_clk` é derivado do `clk` pelo PLL mock e é declarado de propósito como domínio próprio (assíncrono) |
+| Reset_sync04 | `st_sync1_q`, `tgl_sync_q` | sincronizadores de dados que usam o reset de `clk`; a ferramenta os interpreta como sincronizadores de reset |
 
 ## 3. Resultados
 
 | Etapa | Resultado |
 |-------|-----------|
-| `minisoc_top_tb` | **PASS** — 2 131 verificações (Icarus); _VCS: preencher_ |
-| Testbenches anteriores (6) | _preencher após `make test` no servidor_ |
-| Lint `minisoc_top` | _preencher após `make test` no servidor_ |
-| Lint dos demais módulos (13) | _preencher após `make test` no servidor_ |
-| CDC (`make cdc`) | _preencher após `make cdc` no servidor_ |
+| `minisoc_top_tb` | **PASS** — 2 131 verificações |
+| Testbenches anteriores (6) | **PASS** — 514 + 20 + 21 + 84 + 159 + 6 445 verificações |
+| Lint `minisoc_top` | 0 fatal, 0 error, 0 warning, 2 infos |
+| Lint dos demais módulos (13) | 0 fatal, 0 error, 0 warning, 2 infos em cada |
+| CDC, modo AES (`MEM_SEL_AES = 1`) | 0 error; **0 travessias sem sincronização**; 11 warnings justificados (seção 2.5) |
+| CDC, modo externo (`MEM_SEL_AES = 0`) | 0 error; **0 travessias sem sincronização**; 5 warnings justificados (seção 2.5) |
+| Fluxo completo (`make test`) | `=== Fluxo concluido com sucesso ===` |
+
+Ferramentas: SpyGlass X-2025.06-SP2 e VCS X-2025.06-SP2, em 10/12/2026. Logs
+completos em `docs/reports/logs/` (`lint_*`, `compile_*`, `sim_*` e
+`cdc_minisoc_top_{aes,ext}.log`).
 
 ## 4. Problemas encontrados
+
+- **CDC — primeira execução sem restrições.** `set_option sgdc` não existe
+  nesta versão do SpyGlass e o arquivo de restrições foi ignorado (todos os
+  clocks e resets "unconstrained"). Corrigido para `read_file -type sgdc`.
+- **CDC — mux de clock da memória.** Com os dois clocks propagados pela
+  memória, a ferramenta apontou travessias `mem_clk` ↔ `sys_clk` inexistentes
+  na prática (Clock_info05, Clock_glitch05, Ac_unsync02). A análise passou a
+  rodar com `MEM_SEL_AES` fixado em cada um dos dois valores.
+- **CDC — sintaxe.** `cdc_false_path` exige `-from_type`/`-to_type` nesta
+  versão; substituído por `quasi_static`, que descreve melhor o caso (engine
+  parado no modo externo).
+- **Simulação — `spi_cs_n` no instante 0.** Ver a observação da seção 2.4.
 
 - O Block Guide não define o comportamento de START com `MEM_SEL_AES = 0` ou
   sem o PLL travado; adotou-se ignorar [Dúvida 12].

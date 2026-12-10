@@ -71,8 +71,8 @@ Cada entrega é identificada por *tag* e acompanhada de
 - [x] `minisoc_top` com as interfaces de topo idênticas à §3.
 - [x] Sequência de reset (§4.2).
 - [x] Teste de ponta a ponta com os 14 passos da §9.
-- [ ] Análise de CDC: `spi_sclk`×`clk`, `clk`×`sys_clk`, `mem_clk`×`sys_clk`.
-- [ ] Tag `rtl-v1.0` e entrega ao verificador parceiro.
+- [x] Análise de CDC: `spi_sclk`×`clk`, `clk`×`sys_clk`, `mem_clk`×`sys_clk`.
+- [x] Tag `rtl-v1.0` (com `w07-top-v1.0`); entrega ao verificador parceiro.
 
 ## Semana 8 — Síntese inicial (11/12)
 
