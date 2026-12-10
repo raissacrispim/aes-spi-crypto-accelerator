@@ -33,6 +33,12 @@ set_clock_uncertainty -setup 2.0   [get_clocks spi_sclk]
 set_clock_uncertainty -setup 0.25  [get_clocks mem_clk]
 set_clock_uncertainty -hold  0.02  [get_clocks {clk sys_clk spi_sclk mem_clk}]
 
+# Transicao estimada nos pinos de clock antes do CTS. Sem isso, o sys_clk
+# (gerado por uma caixa-preta, sem celula de acionamento) herdava a transicao
+# calculada pelo modelo de carga de fio sobre 2452 destinos, o que inflava a
+# potencia interna dos flip-flops em ~100 vezes.
+set_clock_transition 0.05 [all_clocks]
+
 # Entradas e saidas: 30 % do periodo da interface consumido fora do chip
 set_input_delay  12.0 -clock spi_sclk [get_ports {spi_mosi spi_cs_n}]
 set_output_delay 12.0 -clock spi_sclk -clock_fall [get_ports spi_miso]
