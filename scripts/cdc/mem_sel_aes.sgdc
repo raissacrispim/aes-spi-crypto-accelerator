@@ -1,0 +1,3 @@
+# Modo AES: MEM_SEL_AES = 1, memoria no dominio sys_clk
+current_design minisoc_top
+set_case_analysis -name minisoc_top.u_spi.mem_sel_aes_q -value 1

@@ -1,0 +1,3 @@
+# Modo externo: MEM_SEL_AES = 0, memoria no dominio mem_clk
+current_design minisoc_top
+set_case_analysis -name minisoc_top.u_spi.mem_sel_aes_q -value 0

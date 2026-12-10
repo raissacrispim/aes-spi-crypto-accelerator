@@ -2,6 +2,8 @@
 #
 # Quatro dominios assincronos entre si (microarquitetura, secao 5.1). Os
 # periodos sao os do Block Guide; sys_clk e declarado no pior caso (/1).
+# O modo da memoria (MEM_SEL_AES) e fixado em mem_sel_aes.sgdc ou
+# mem_sel_ext.sgdc: o make cdc roda os dois.
 
 current_design minisoc_top
 
@@ -13,9 +15,29 @@ clock -name mem_clk  -domain d_mem -period 5
 # Clock gerado pelo PLL mock (saida do modelo, tratado como dominio proprio)
 clock -name minisoc_top.sys_clk -domain d_sys -period 0.5
 
+# Dominio das portas de dados
+input  -name spi_mosi    -clock spi_sclk
+input  -name spi_cs_n    -clock spi_sclk
+output -name spi_miso    -clock spi_sclk
+input  -name mem_i_addr  -clock mem_clk
+input  -name mem_i_data  -clock mem_clk
+input  -name mem_i_wr_en -clock mem_clk
+output -name mem_o_data  -clock mem_clk
+
 # Resets assincronos
 reset -name rst_n    -value 0                   # reset externo
 reset -name spi_cs_n -value 1                   # zera os contadores de bits do SPI
 reset -name minisoc_top.rst_clk_q[1] -value 0   # rst_n sincronizado em clk
 reset -name minisoc_top.sys_run_q    -value 0   # pedido de reset do sys_clk (lock)
 reset -name minisoc_top.rst_sys_q[3] -value 0   # reset sincronizado em sys_clk
+
+# Dado de leitura do SPI: escrito em clk apos o quadro de leitura e so
+# deslocado no MISO no quadro seguinte (microarquitetura, secao 5.2)
+quasi_static -name minisoc_top.u_spi.rd_data_q
+
+# BLOCKS_DONE atravessa sys_clk -> clk em codigo Gray
+gray_signals -name minisoc_top.bd_gray_q
+
+# Reset do lado spi_sclk do SPI liberado em clk: spi_sclk so oscila durante
+# uma transacao, e o reset e liberado com o barramento parado
+waive -du minisoc_spi -rule Reset_sync02 -comment "spi_sclk parado na liberacao do reset; nao ha como sincronizar com spi_sclk"
