@@ -76,9 +76,9 @@ Cada entrega é identificada por *tag* e acompanhada de
 
 ## Semana 8 — Síntese inicial (11/12)
 
-- [ ] SDC: `clk`, `sys_clk`, `spi_sclk`, `mem_clk`, grupos assíncronos.
-- [ ] PLL mock e memória como caixas-pretas/macros.
-- [ ] Síntese do RTL v1.0 e relatório de baseline (área, timing, potência).
+- [x] SDC: `clk`, `sys_clk`, `spi_sclk`, `mem_clk`, grupos assíncronos.
+- [x] PLL mock e memória como caixas-pretas/macros.
+- [x] Síntese do RTL v1.0 e relatório de baseline (área, timing, potência).
 
 ## Semana 9 — Verificação formal de equivalência (18/12)
 

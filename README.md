@@ -101,6 +101,8 @@ make sim                               # somente simulação
 make lint-minisoc_aes_sub_bytes        # lint de um módulo
 make sim-minisoc_aes_sbox_tb           # um testbench
 make cdc                               # análise de CDC do minisoc_top
+make syn                               # síntese (DC) com sys_clk a 2000, 500 e 250 MHz
+make syn-250                           # síntese em uma só frequência
 make clean                             # remove os arquivos gerados
 ```
 
@@ -159,7 +161,8 @@ grep -h "PASS\|FAIL" docs/reports/logs/sim_*.log
 | 5 | `w05-spi-v1.0` | SPI front-end + banco de registradores + PLL mock |
 | 6 | `w06-engine-v1.0` | AES engine (ECB, CBC, CTR) + memória compartilhada |
 | 7 | `w07-top-v1.0` (= `rtl-v1.0`) | integração no `minisoc_top`: reset, CDC e teste de ponta a ponta |
+| 8 | `w08-syn-v1.0` | síntese inicial (DC, SAED32): SDC, baseline de área, timing e potência |
 
 ## Status
 
-Semana 7 concluída (RTL v1.0). Próxima etapa: Semana 8 — síntese inicial.
+Semana 8 concluída (baseline de síntese: 71 588 µm², 250 MHz, 17,7 mW). Próxima etapa: Semana 9 — verificação formal de equivalência.
